@@ -72,6 +72,7 @@ function choosePack(pack) {
 }
 
 function renderPackages(card) {
+  currentPack = null;
   const game = card.dataset.game;
   const list = packageCatalog[game] || [];
   packages.innerHTML = '';
