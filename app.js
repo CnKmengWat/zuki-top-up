@@ -69,22 +69,22 @@ const packageCatalog = {
     ['11,483','Diamonds','$159.99'],['18,576','Diamonds','$255.99'],['27,864','Diamonds','$379.99']
   ],
   'Free Fire': [
-    ['25','Diamonds','$0.29'],['100','Diamonds','$0.95'],['310','Diamonds','$2.99'],['520','Diamonds','$4.50'],
-    ['1,060','Diamonds','$8.60'],['2,180','Diamonds','$16.99'],['5,600','Diamonds','$43.99'],['11,500','Diamonds','$87.99']
+    ['25','Diamonds','$0.29'],['100','Diamonds','$0.99'],['310','Diamonds','$2.89'],['520','Diamonds','$4.79'],
+    ['1,060','Diamonds','$9.49'],['2,180','Diamonds','$19.40'],['5,600','Diamonds','$46.99'],['11,500','Diamonds','$96.99']
   ],
   'PUBG Mobile': [
     ['60','UC','$0.99'],['325','UC','$4.89'],['660','UC','$9.49'],['1,800','UC','$23.49'],
-    ['3,850','UC','$46.99'],['8,100','UC','$93.99'],['8,100','UC (Slow)','$89.99']
+    ['3,850','UC','$46.99'],['8,100','UC','$92.99'],['16,200','UC','$186.99'],['32,400','UC','$365.99'],['40,500','UC','$459.99']
   ],
   'Honor of Kings': [
     ['16','Tokens','$0.25'],['240','Tokens','$2.89'],['400','Tokens','$4.69'],['560','Tokens','$6.49'],
     ['830','Tokens','$9.49'],['1,245','Tokens','$13.99'],['2,508','Tokens','$27.49'],['4,180','Tokens','$45.49'],['8,360','Tokens','$88.99']
   ],
-  'Genshin Impact': [['60','Genesis Crystals'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
+  'Genshin Impact': [['60','Genesis Crystals','$1.10'],['330','Genesis Crystals','$5.50'],['1,090','Genesis Crystals','$16.50'],['2,240','Genesis Crystals','$33.00'],['3,880','Genesis Crystals','$55.00'],['8,080','Genesis Crystals','$106.00']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
-  'Call of Duty: Mobile': [['80','CP'],['400','CP'],['800','CP'],['2,000','CP']],
+  'Call of Duty: Mobile': [['88','CP','$1.29'],['460','CP','$4.99'],['960','CP','$9.99'],['2,600','CP','$24.99'],['5,400','CP','$49.99'],['10,600','CP','$119.99'],['23,200','CP','$239.99'],['34,800','CP','$349.99'],['58,000','CP','$599.99']],
   'FC Mobile': [['40','FC Points'],['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points'],['12,000','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
   'Delta Force': [['60','Coins'],['300','Coins'],['680','Coins'],['1,280','Coins'],['3,280','Coins']],
@@ -163,7 +163,8 @@ function addProductArtwork(item, game, offerName) {
   art.loading = 'lazy';
   const gameArt = productArtwork[game] || {};
   const exactArt = gameArt[offerName] || (game === 'Free Fire' && /weekly lite/i.test(offerName) ? gameArt['Weekly Lite'] : null) || (/weekly/i.test(offerName) ? gameArt.weekly : null);
-  art.src = exactArt || currentGame?.querySelector('.cover img')?.src || '';
+  if (!exactArt) return; // កុំយករូប Cover ហ្គេមមកបន្លំជារូបផលិតផល
+  art.src = exactArt;
   item.appendChild(art);
 }
 
@@ -232,7 +233,7 @@ function renderOfficialPasses(card) {
       section.appendChild(grid);
       passOffers.appendChild(section);
     });
-    passNote.textContent = 'FREE FIRE KH / MY / SG · Bundle Deals និង Best Selling តាមបញ្ជីតម្លៃដែលបានផ្ដល់។ កញ្ចប់ដែល Sold out មិនអាចជ្រើសបាន។';
+    passNote.textContent = 'FREE FIRE KH / MY / SG · Bundle Deals និង Best Selling តាមទំព័រ DaddyTopup ដែលបានពិនិត្យ។ តម្លៃអាចប្រែប្រួលតាមពេលវេលា។';
   } else {
     passOffers.classList.remove('free-fire-offers');
     offers.forEach(offer => {
