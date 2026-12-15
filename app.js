@@ -100,12 +100,12 @@ const officialPassCatalog = {
   'Free Fire': [
     {section:'Bundle Deals',items:[
       {name:'Weekly Lite x2',price:'$0.70'},{name:'Weekly Lite x3',price:'$1.05'},{name:'Weekly Lite x5',price:'$1.75'},
-      {name:'Weekly x2',price:'$3.30'},{name:'Weekly x3',price:'$4.95'},{name:'Weekly x5',price:'$8.25'},
-      {name:'Monthly x2',price:'$15.38'},{name:'Monthly x3',price:'$23.07'},{name:'Monthly x5',price:'$38.45'},
-      {name:'Monthly Pass x10',price:'$76.90'},{name:'Monthly + Weekly + WeeklyLite',price:'$9.69',detail:'3 items'}
+      {name:'Weekly x2',price:'$3.18'},{name:'Weekly x3',price:'$4.77'},{name:'Weekly x5',price:'$7.95'},
+      {name:'Monthly x2',price:'$15.36'},{name:'Monthly x3',price:'$23.04'},{name:'Monthly x5',price:'$38.40'},
+      {name:'Monthly Pass x10',price:'$76.80'},{name:'Monthly + Weekly + WeeklyLite',price:'$9.62',detail:'3 items'}
     ]},
     {section:'Best Selling',items:[
-      {name:'Monthly Pass',price:'$7.69',hot:true},{name:'Weekly Pass',price:'$1.65',hot:true},
+      {name:'Monthly Pass',price:'$7.68',hot:true},{name:'Weekly Pass',price:'$1.59',hot:true},
       {name:'Level Up Lv 30',price:'$1.10',hot:true},{name:'Level Up Lv 10',price:'$0.79',hot:true},
       {name:'Level Up Lv 15',price:'$0.79',hot:true},{name:'Level Up Lv 20',price:'$0.79',hot:true},
       {name:'Level Up Lv 25',price:'$0.79',hot:true},{name:'Level Up Lv 6',price:'$0.39',hot:true},
@@ -135,14 +135,20 @@ const officialPassCatalog = {
 
 const productArtwork = {
   'Free Fire': {
-    weekly: 'https://www.daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png',
-    lite: 'https://www.daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png'
+    'Weekly Pass': 'https://daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png',
+    'Weekly Lite': 'https://daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png',
+    'Monthly Pass': 'https://daddytopup.com/storage/products/01KB81FPA144CE6NP0JCWPFRR5.png',
+    'Level Up Lv 6': 'https://daddytopup.com/storage/products/01KBT61QCV2MKGDR178JBBMC9H.png'
   },
   'Mobile Legends: Bang Bang': {
-    weekly: 'https://www.daddytopup.com/storage/products/01KBA7W3QJTNT8JMGFCB1CYBX3.png'
+    'Weekly Pass': 'https://www.daddytopup.com/storage/products/01KBA7W3QJTNT8JMGFCB1CYBX3.png',
+    'Twilight Pass': 'https://www.daddytopup.com/storage/products/01KBABRXYC1C3P1XXS5AKJD8H8.png'
   },
   'PUBG Mobile': {
-    weekly: 'https://www.daddytopup.com/storage/products/01KF80D88APR6VF733PAH4D6BG.jpg'
+    'Prime Plus (1 Month)': 'https://daddytopup.com/storage/products/01KBACHGS05J3BF0NZDZHKP17C.png',
+    'Weekly Mythic Emblem Value Pack': 'https://daddytopup.com/storage/products/01KF80D88APR6VF733PAH4D6BG.jpg',
+    'Weekly Deal Pack 1': 'https://daddytopup.com/storage/products/01KF80B7PWRV8AVBB5E6NTVPHX.jpg',
+    'Upgradable Firearm Materials Pack': 'https://daddytopup.com/storage/products/01KF80E7XS37XZMWKQB5PS0V96.jpg'
   },
   'Honor of Kings': {
     weekly: 'https://www.daddytopup.com/storage/products/01KBT78XEK26915X9CCTVZ41DG.png'
@@ -156,9 +162,8 @@ function addProductArtwork(item, game, offerName) {
   art.alt = offerName + ' artwork';
   art.loading = 'lazy';
   const gameArt = productArtwork[game] || {};
-  art.src = /weekly/i.test(offerName)
-    ? (/lite/i.test(offerName) && gameArt.lite ? gameArt.lite : (gameArt.weekly || currentGame?.querySelector('.cover img')?.src))
-    : (currentGame?.querySelector('.cover img')?.src || '');
+  const exactArt = gameArt[offerName] || (game === 'Free Fire' && /weekly lite/i.test(offerName) ? gameArt['Weekly Lite'] : null) || (/weekly/i.test(offerName) ? gameArt.weekly : null);
+  art.src = exactArt || currentGame?.querySelector('.cover img')?.src || '';
   item.appendChild(art);
 }
 
