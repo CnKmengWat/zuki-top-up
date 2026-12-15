@@ -20,7 +20,7 @@ let currentPack = null;
 // តម្លៃលក់ដែលបានកំណត់តាមបញ្ជីរបស់ម្ចាស់ ZUKI TOP UP។
 const packageCatalog = {
   'Mobile Legends: Bang Bang': [['14','Diamonds'],['42','Diamonds','$0.87'],['78+8','Diamonds','$1.39'],['156','Diamonds'],['234','Diamonds'],['625','Diamonds'],['1,250','Diamonds'],['2,500','Diamonds']],
-  'Free Fire': [['100','Diamonds','$0.98'],['310','Diamonds','$2.95'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
+  'Free Fire': [['25','Diamonds','$0.29'],['100','Diamonds','$0.99'],['310','Diamonds','$2.89'],['520','Diamonds','$4.79'],['1,060','Diamonds','$9.49'],['2,180','Diamonds','$19.40'],['5,600','Diamonds','$46.99'],['11,500','Diamonds','$96.99']],
   'PUBG Mobile': [['60','UC','$0.96'],['300+25','UC','$4.68'],['660','UC','$9.56'],['1,800','UC'],['3,850','UC'],['8,100','UC']],
   'Call of Duty: Mobile': [['115','CP','$1.29'],['253','CP','$2.59'],['529','CP','$5.19'],['794','CP','$7.79'],['1,053','CP','$10.39'],['1,323','CP','$12.99'],['2,760','CP','$25.99']],
   'Honor of Kings': [['16','Tokens'],['80','Tokens','$0.99'],['240','Tokens'],['400','Tokens'],['560','Tokens'],['830','Tokens'],['1,245','Tokens'],['2,508','Tokens']],
@@ -44,8 +44,31 @@ const officialPassCatalog = {
     {name:'Twilight Pass',price:'$8.99'}
   ],
   'Free Fire': [
-    {name:'Weekly Membership',price:'$1.68'},
-    'Weekly Membership Lite','Monthly Membership','Booyah Pass'
+    {section:'Bundle Deals',items:[
+      {name:'Weekly Lite ×2',price:'$0.70'},{name:'Weekly Lite ×3',price:'$1.05'},{name:'Weekly Lite ×5',price:'$1.75'},
+      {name:'Weekly ×2',price:'$3.18'},{name:'Weekly ×3',price:'$4.77'},{name:'Weekly ×5',price:'$7.95'},
+      {name:'Monthly ×2',price:'$15.36'},{name:'Monthly ×3',price:'$23.04'},{name:'Monthly ×5',price:'$38.40'},
+      {name:'Monthly Pass ×10',price:'$76.80'},{name:'Monthly + Weekly + Weekly Lite',price:'$9.62',detail:'3 items'}
+    ]},
+    {section:'Best Selling',items:[
+      {name:'Monthly Pass',price:'$7.68',hot:true},
+      {name:'Monthly Pass — Discount',price:'$7.59',hot:true},
+      {name:'Monthly Pass — Discount',price:'$7.39',hot:true},
+      {name:'Monthly Pass — Discount (Level 1+)',price:'$7.29',hot:true,level:'Level 1',soldOut:true},
+      {name:'Monthly Pass — Discount (Level 2+)',price:'$7.28',hot:true,level:'Level 2',soldOut:true},
+      {name:'Monthly Pass — Discount (Level 3+)',price:'$6.99',hot:true,level:'Level 3'},
+      {name:'Monthly Pass (Level 4+)',price:'$2.00',hot:true,level:'Level 4'},
+      {name:'Weekly Pass',price:'$1.59',hot:true},
+      {name:'Weekly Pass — Discount',price:'$1.49',hot:true,soldOut:true},
+      {name:'Level Up Lv 30',price:'$1.10',hot:true},
+      {name:'Level Up Lv 25',price:'$0.79',hot:true},
+      {name:'Level Up Lv 20',price:'$0.79',hot:true},
+      {name:'Level Up Lv 15',price:'$0.79',hot:true},
+      {name:'Level Up Lv 10',price:'$0.79',hot:true},
+      {name:'Level Up Lv 6',price:'$0.39',hot:true},
+      {name:'Weekly Lite',price:'$0.35',hot:true},
+      {name:'Weekly Pass (Level 3+)',price:'$0.10',hot:true,level:'Level 3'}
+    ]}
   ],
   'PUBG Mobile': [
     {name:'PRIME PLUS 1 ខែ',price:'$9.27'},
@@ -86,7 +109,7 @@ function renderPackages(card) {
     button.innerHTML = '<b></b><small></small><strong></strong>';
     button.querySelector('b').textContent = amount;
     button.querySelector('small').textContent = unit;
-    button.querySelector('strong').textContent = price || 'កំពុងផ្ទៀងផ្ទាត់';
+    button.querySelector('strong').textContent = price || 'តម្លៃមិនទាន់កំណត់';
     button.addEventListener('click', () => choosePack(button));
     packages.appendChild(button);
     if (index === 0) currentPack = button;
@@ -95,22 +118,57 @@ function renderPackages(card) {
 }
 
 function renderOfficialPasses(card) {
-  const names = officialPassCatalog[card.dataset.game] || [];
+  const offers = officialPassCatalog[card.dataset.game] || [];
   passOffers.innerHTML = '';
-  names.forEach(name => {
-    const item = document.createElement('div');
-    item.className = 'pass-offer';
-    const title = document.createElement('b');
-    title.textContent = name;
-    const price = document.createElement('span');
-    price.textContent = typeof name === 'string' ? 'កំពុងផ្ទៀងផ្ទាត់' : (name.price || 'កំពុងផ្ទៀងផ្ទាត់');
-    if (typeof name !== 'string') title.textContent = name.name;
-    item.append(title, price);
-    passOffers.appendChild(item);
-  });
-  passNote.textContent = 'តម្លៃយោងទីផ្សារកម្ពុជា។ តម្លៃអាចប្រែប្រួលតាម Server/Region និងអ្នកផ្គត់ផ្គង់; សូមផ្ទៀងផ្ទាត់មុនបញ្ជាទិញ។';
+  if (card.dataset.game === 'Free Fire') {
+    passOffers.classList.add('free-fire-offers');
+    offers.forEach(group => {
+      const section = document.createElement('section');
+      section.className = 'offer-section';
+      const heading = document.createElement('h3');
+      heading.textContent = group.section;
+      section.appendChild(heading);
+      const grid = document.createElement('div');
+      grid.className = 'offer-grid';
+      group.items.forEach(offer => {
+        const item = document.createElement('div');
+        item.className = 'pass-offer' + (offer.soldOut ? ' sold-out' : '');
+        const title = document.createElement('b');
+        title.textContent = (offer.hot ? '🔥 ' : '') + offer.name;
+        const price = document.createElement('span');
+        price.textContent = offer.soldOut ? 'Sold out' : offer.price;
+        item.append(title, price);
+        if (offer.level || offer.detail) {
+          const note = document.createElement('small');
+          note.textContent = offer.level ? 'Requires ' + offer.level : offer.detail;
+          item.appendChild(note);
+        }
+        grid.appendChild(item);
+      });
+      section.appendChild(grid);
+      passOffers.appendChild(section);
+    });
+    passNote.textContent = 'FREE FIRE KH / MY / SG · Bundle Deals និង Best Selling តាមបញ្ជីតម្លៃដែលបានផ្ដល់។ កញ្ចប់ដែល Sold out មិនអាចជ្រើសបាន។';
+  } else {
+    passOffers.classList.remove('free-fire-offers');
+    offers.forEach(offer => {
+      const item = document.createElement('div');
+      item.className = 'pass-offer';
+      const title = document.createElement('b');
+      const price = document.createElement('span');
+      if (typeof offer === 'string') {
+        title.textContent = offer;
+        price.textContent = 'តម្លៃមិនទាន់កំណត់';
+      } else {
+        title.textContent = offer.name;
+        price.textContent = offer.price || 'តម្លៃមិនទាន់កំណត់';
+      }
+      item.append(title, price);
+      passOffers.appendChild(item);
+    });
+    passNote.textContent = 'ជ្រើសរើសកញ្ចប់ Pass របស់ហ្គេម។ តម្លៃដែលមិនទាន់បានបញ្ជាក់នឹងមិនបង្ហាញជាតម្លៃស្មានទេ។';
+  }
 }
-
 function chooseGame(card, shouldScroll = true) {
   currentGame = card;
   cards.forEach(item => item.classList.toggle('active', item === card));
