@@ -17,6 +17,45 @@ const orderBtn = document.getElementById('orderBtn');
 let currentGame = cards[0];
 let currentPack = null;
 
+const guideContent = {
+ 'Mobile Legends: Bang Bang': {title:'Mobile Legends · Diamonds & Pass',fields:'User ID + Zone ID',steps:['បើក Mobile Legends ហើយចុចរូប Profile។','ចម្លង User ID និងលេខ Zone ID ក្នុងវង់ក្រចក។','បញ្ចូលទាំងពីរនៅខាងក្រោម រួចជ្រើស Diamonds ឬ Pass។'],note:'ត្រូវបញ្ចូល User ID និង Zone ID ឲ្យត្រឹមត្រូវ។'},
+ 'Free Fire': {title:'Free Fire · Diamonds & Membership',fields:'Player ID · Server KH / MY / SG',steps:['បើក Free Fire ហើយចុច Profile។','ចម្លងលេខ UID នៅក្រោមឈ្មោះអ្នកលេង។','ជ្រើសតំបន់ KH / MY / SG និងកញ្ចប់ Diamonds ឬ Pass។'],note:'កញ្ចប់ និងតំបន់អាចខុសគ្នា។ ពិនិត្យឲ្យត្រូវមុនបង់ប្រាក់។'},
+ 'PUBG Mobile': {title:'PUBG Mobile · UC & Membership',fields:'Character ID',steps:['បើក PUBG Mobile ហើយចុច Avatar/Profile។','ចម្លង Character ID ដែលបង្ហាញក្រោមឈ្មោះ។','ជ្រើស UC ឬ Prime / Prime Plus។'],note:'កុំផ្ដល់ Password ឬ OTP។'},
+ 'Honor of Kings': {title:'Honor of Kings · Tokens & Cards',fields:'Player ID / UID',steps:['បើក Profile ក្នុងហ្គេម។','ចម្លង Player ID របស់អ្នក។','ជ្រើស Tokens ឬ Weekly Card ដែលត្រូវការ។'],note:'សូមពិនិត្យ Region របស់គណនីមុនបញ្ជាទិញ។'},
+ 'Genshin Impact': {title:'Genshin Impact · Genesis Crystals',fields:'UID + Server Region',steps:['បើក Paimon Menu ហើយមើល UID។','ជ្រើស Server Region ឲ្យត្រូវនឹងគណនី។','ជ្រើស Genesis Crystals ឬ Welkin Moon។'],note:'UID និង Server Region ត្រូវតែត្រូវគ្នា។'},
+ 'Honkai: Star Rail': {title:'Honkai: Star Rail · Oneiric Shards',fields:'UID + Server Region',steps:['បើក Profile ក្នុងហ្គេម។','ចម្លង UID និងពិនិត្យ Server Region។','ជ្រើស Oneiric Shards ឬ Express Supply Pass។'],note:'កុំប្រើ UID ពី Server ផ្សេង។'},
+ 'Roblox': {title:'Roblox · Robux',fields:'Roblox Username / User ID',steps:['ចូលទៅ Profile Roblox របស់អ្នក។','ចម្លង Username ឬ User ID តាមប្រភេទផលិតផល។','ជ្រើស Robux ឬ Gift Card ដែលមានសម្រាប់តំបន់អ្នក។'],note:'Robux និង Gift Card មានលក្ខខណ្ឌខុសគ្នា។'},
+ 'Blood Strike': {title:'Blood Strike · Gold & Strike Pass',fields:'Player ID',steps:['បើក Profile ក្នុង Blood Strike។','ចម្លង Player ID។','ជ្រើស Gold ឬ Strike Pass។'],note:'ពិនិត្យតំបន់គណនីមុនជ្រើសកញ្ចប់។'},
+ 'Call of Duty: Mobile': {title:'Call of Duty: Mobile · CP',fields:'Player UID',steps:['បើក Profile ក្នុង COD Mobile។','ចម្លង UID របស់អ្នកលេង។','ជ្រើស CP ឬ Battle Pass។'],note:'កុំផ្ដល់ពាក្យសម្ងាត់គណនី។'},
+ 'FC Mobile': {title:'FC Mobile · FC Points',fields:'User ID',steps:['បើក Profile/Settings ក្នុង FC Mobile។','រក និងចម្លង User ID។','ជ្រើស FC Points ឬ Star Pass។'],note:'សូមពិនិត្យ Region និងប្រភេទកញ្ចប់។'},
+ 'eFootball': {title:'eFootball · Coins & Match Pass',fields:'User ID',steps:['បើក User Information ក្នុងហ្គេម។','ចម្លង User ID។','ជ្រើស Coins ឬ Match Pass។'],note:'ផលិតផលអាចអាស្រ័យលើ Platform និង Region។'},
+ 'Delta Force': {title:'Delta Force · Game Credits',fields:'Player ID',steps:['បើក Profile ក្នុង Delta Force។','ចម្លង Player ID។','ជ្រើសកញ្ចប់ Credits ដែលត្រូវការ។'],note:'ពិនិត្យ Platform និង Region មុនទិញ។'}
+};
+const guidePanel = document.createElement('section');
+guidePanel.className = 'game-guide';
+guidePanel.id = 'gameGuide';
+const topupLayout = document.querySelector('.topup-layout');
+if (topupLayout) topupLayout.before(guidePanel);
+function renderGameGuide(card) {
+ const guide = guideContent[card.dataset.game];
+ if (!guide || !guidePanel) return;
+ guidePanel.innerHTML = '';
+ const heading = document.createElement('div');
+ heading.className = 'guide-heading';
+ const title = document.createElement('h3');
+ title.textContent = guide.title;
+ const fields = document.createElement('span');
+ fields.textContent = 'ត្រូវការ៖ ' + guide.fields;
+ heading.append(title, fields);
+ const list = document.createElement('ol');
+ guide.steps.forEach(step => { const li=document.createElement('li'); li.textContent=step; list.appendChild(li); });
+ const note = document.createElement('p');
+ note.className = 'guide-note';
+ note.textContent = guide.note;
+ guidePanel.append(heading,list,note);
+}
+
+
 // តម្លៃលក់ដែលបានកំណត់តាមបញ្ជីរបស់ម្ចាស់ ZUKI TOP UP។
 // តម្លៃ និងឈ្មោះកញ្ចប់យោងតាមទំព័រហ្គេមរបស់ Daddy Topup ដែលបានពិនិត្យ។
 const packageCatalog = {
@@ -226,6 +265,7 @@ function chooseGame(card, shouldScroll = true) {
   selectedCurrency.textContent = currency;
   summaryGame.textContent = name;
   renderPackages(card);
+  renderGameGuide(card);
   comingPanel.hidden = false;
   renderOfficialPasses(card);
   zoneLabel.hidden = !isDemo;
