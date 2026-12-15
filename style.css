@@ -269,3 +269,10 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:18px;fl
 .weekly-art-image{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:98px;height:92px;object-fit:contain;display:block}
 .pass-offer.has-weekly-art>b{font-size:11px}
 @media(max-width:520px){.pass-offer.has-weekly-art{min-height:100px;padding-left:102px}.weekly-art-image{width:86px;height:82px;left:7px}}
+
+/* Product cards with artwork, inspired by Daddy Topup's game offer layout */
+.pass-offer.has-product-art{position:relative;min-height:112px;padding:10px 12px 10px 116px;justify-content:center;overflow:hidden}
+.product-art-image{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:98px;height:92px;object-fit:contain;display:block}
+.pass-offer.has-product-art>b{font-size:11px;line-height:1.4}
+.pass-offer.has-product-art>span{font-size:10px;color:var(--gold2);font-weight:700}
+@media(max-width:520px){.pass-offer.has-product-art{min-height:100px;padding-left:102px}.product-art-image{width:86px;height:82px;left:7px}}
