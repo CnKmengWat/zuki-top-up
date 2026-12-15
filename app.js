@@ -30,7 +30,7 @@ const packageCatalog = {
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
   'FC Mobile': [['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
-  'Delta Force': [['Monthly Card','កាតប្រចាំខែ']],
+  'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
 };
 
 // ឈ្មោះ Pass/Subscription ផ្លូវការតាមហ្គេម (មិនកំណត់តម្លៃក្លែងក្លាយ)។
