@@ -239,3 +239,17 @@ document.querySelectorAll('.featured-card').forEach(button => {
     if (target) chooseGame(target);
   });
 });
+
+const gameSearch = document.getElementById('gameSearch');
+const gameCount = document.getElementById('gameCount');
+if (gameSearch) gameSearch.addEventListener('input', () => {
+  const query = gameSearch.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const text = (card.dataset.game + ' ' + card.dataset.short + ' ' + card.dataset.currency).toLowerCase();
+    const match = text.includes(query);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  if (gameCount) gameCount.textContent = visible;
+});
