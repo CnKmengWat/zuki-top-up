@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>ZUKI TOP UP — Mobile Legends</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZUKI <b>TOP UP</b><small>GAME CREDIT STORE</small></span></a>
+    <nav><a href="#topup">Top Up</a><a href="#how">របៀបទិញ</a><a href="#support">ជំនួយ</a></nav>
+    <button class="menu" aria-label="Menu">☰</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">FAST • SAFE • EASY</span>
+        <h1>បញ្ចូលពេជ្រ<br><em>Mobile Legends</em></h1>
+        <p>ជ្រើសរើសកញ្ចប់ពេជ្រ បញ្ចូល Player ID និងបន្តការបញ្ជាទិញបានងាយៗ។</p>
+        <a class="primary" href="#topup">ចាប់ផ្ដើម Top Up <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Diamond illustration">
+        <div class="glow"></div><div class="diamond">◆</div>
+        <span class="float f1">MLBB</span><span class="float f2">DIAMONDS</span>
+      </div>
+    </section>
+    <section class="steps" id="how">
+      <div><span>01</span><b>ជ្រើសរើសពេជ្រ</b><small>Choose package</small></div>
+      <div><span>02</span><b>បញ្ចូល Player ID</b><small>Enter game ID</small></div>
+      <div><span>03</span><b>បង់ប្រាក់</b><small>Confirm payment</small></div>
+    </section>
+    <section class="shop" id="topup">
+      <div class="section-heading"><div><span class="eyebrow">MLBB STORE</span><h2>ជ្រើសរើសកញ្ចប់ពេជ្រ</h2></div><span class="secure">● សុវត្ថិភាពក្នុងការបញ្ជាទិញ</span></div>
+      <div class="notice">តម្លៃ និងកញ្ចប់ខាងក្រោមជាទិន្នន័យសាកល្បង។ សូមកំណត់តម្លៃពិត មុនបើកលក់។</div>
+      <div class="packages" id="packages">
+        <button class="pack selected" data-pack="86 Diamonds" data-price="កំណត់តម្លៃ"><span class="gem">◆</span><b>86</b><small>Diamonds</small><strong>កំណត់តម្លៃ</strong></button>
+        <button class="pack" data-pack="172 Diamonds" data-price="កំណត់តម្លៃ"><span class="gem">◆</span><b>172</b><small>Diamonds</small><strong>កំណត់តម្លៃ</strong></button>
+        <button class="pack" data-pack="257 Diamonds" data-price="កំណត់តម្លៃ"><span class="gem">◆</span><b>257</b><small>Diamonds</small><strong>កំណត់តម្លៃ</strong></button>
+        <button class="pack" data-pack="344 Diamonds" data-price="កំណត់តម្លៃ"><span class="gem">◆</span><b>344</b><small>Diamonds</small><strong>កំណត់តម្លៃ</strong></button>
+        <button class="pack" data-pack="Weekly Pass" data-price="កំណត់តម្លៃ"><span class="gem">✦</span><b>Weekly</b><small>Pass</small><strong>កំណត់តម្លៃ</strong></button>
+        <button class="pack" data-pack="Twilight Pass" data-price="កំណត់តម្លៃ"><span class="gem">✦</span><b>Twilight</b><small>Pass</small><strong>កំណត់តម្លៃ</strong></button>
+      </div>
+    </section>
+    <section class="checkout">
+      <div class="panel">
+        <span class="eyebrow">PLAYER DETAILS</span><h2>ព័ត៌មានគណនីហ្គេម</h2>
+        <label>Player ID<input id="playerId" inputmode="numeric" placeholder="បញ្ចូល Player ID"></label>
+        <label>Zone ID<input id="zoneId" inputmode="numeric" placeholder="បញ្ចូល Zone ID"></label>
+        <p class="hint">អ្នកអាចរក Player ID និង Zone ID នៅក្នុង Profile ក្នុងហ្គេម។ មិនត្រូវបញ្ចូល Password ឬ OTP ទេ។</p>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">PAYMENT</span><h2>ជ្រើសរើសការបង់ប្រាក់</h2>
+        <label class="payment"><input type="radio" name="payment" value="KHQR" checked> <span><b>KHQR / Bakong</b><small>QR payment — ត្រូវភ្ជាប់អ្នកផ្ដល់សេវាបង់ប្រាក់</small></span></label>
+        <label class="payment"><input type="radio" name="payment" value="ABA"> <span><b>ABA Pay</b><small>ABA payment — ត្រូវរៀបចំការផ្ទៀងផ្ទាត់</small></span></label>
+        <div class="summary"><span>កញ្ចប់</span><b id="summaryPack">86 Diamonds</b><span>តម្លៃ</span><b id="summaryPrice">កំណត់តម្លៃ</b></div>
+        <button class="primary full" id="orderBtn">បន្តការបញ្ជាទិញ →</button>
+        <p class="hint" id="result" role="status">នេះជាគំរូ UI ប៉ុណ្ណោះ មិនទាន់ទទួលប្រាក់ ឬបញ្ចូលពេជ្រពិតទេ។</p>
+      </div>
+    </section>
+    <section class="support" id="support"><b>ត្រូវការជំនួយ?</b><span>ទាក់ទងក្រុមការងារ ZUKI TOP UP</span><a href="mailto:support@example.com">support@example.com</a></section>
+  </main>
+  <footer>© 2026 ZUKI TOP UP. Independent top-up store concept. Not affiliated with Moonton.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
