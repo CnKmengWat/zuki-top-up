@@ -19,16 +19,16 @@ let currentPack = null;
 
 // តម្លៃលក់ដែលបានកំណត់តាមបញ្ជីរបស់ម្ចាស់ ZUKI TOP UP។
 const packageCatalog = {
-  'Mobile Legends: Bang Bang': [['42','Diamonds','$0.87'],['86','Diamonds','$1.39'],['172','Diamonds','$2.79'],['257','Diamonds','$3.99'],['514','Diamonds','$8.05'],['600','Diamonds','$9.39'],['706','Diamonds','$10.85'],['792','Diamonds','$12.25'],['878','Diamonds','$13.59']],
+  'Mobile Legends: Bang Bang': [['14','Diamonds'],['42','Diamonds','$0.87'],['78+8','Diamonds','$1.39'],['156','Diamonds'],['234','Diamonds'],['625','Diamonds'],['1,250','Diamonds'],['2,500','Diamonds']],
   'Free Fire': [['100','Diamonds','$0.98'],['310','Diamonds','$2.95'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
-  'PUBG Mobile': [['60','UC','$0.96'],['325','UC','$4.68'],['660','UC','$9.56']],
+  'PUBG Mobile': [['60','UC','$0.96'],['300+25','UC','$4.68'],['660','UC','$9.56'],['1,800','UC'],['3,850','UC'],['8,100','UC']],
   'Call of Duty: Mobile': [['115','CP','$1.29'],['253','CP','$2.59'],['529','CP','$5.19'],['794','CP','$7.79'],['1,053','CP','$10.39'],['1,323','CP','$12.99'],['2,760','CP','$25.99']],
-  'Honor of Kings': [['80','Tokens','$0.99'],['400','Tokens'],['800','Tokens'],['1,200','Tokens'],['2,400','Tokens'],['4,000','Tokens']],
-  'Genshin Impact': [['60','Crystals','$1.10'],['300','Crystals'],['980','Crystals'],['1,980','Crystals'],['3,280','Crystals'],['6,480','Crystals']],
+  'Honor of Kings': [['16','Tokens'],['80','Tokens','$0.99'],['240','Tokens'],['400','Tokens'],['560','Tokens'],['830','Tokens'],['1,245','Tokens'],['2,508','Tokens']],
+  'Genshin Impact': [['60','Genesis Crystals','$1.10'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
-  'FC Mobile': [['39','Points','$0.41'],['100','Points'],['500','Points'],['1,050','Points'],['2,200','Points'],['5,750','Points']],
+  'FC Mobile': [['40','FC Points','$0.41'],['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points'],['12,000','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
   'Delta Force': [['60','Coins','$0.81'],['300','Coins'],['680','Coins'],['1,280','Coins'],['3,280','Coins']],
 };
