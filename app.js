@@ -26,7 +26,9 @@ gameCards.forEach(card => card.addEventListener('click', () => {
   selectedGameLabel.textContent = game;
   summaryGame.textContent = game;
   const isMlbb = card.dataset.status === 'demo';
-  document.getElementById('packages').hidden = !isMlbb;
+  document.getElementById('topup').hidden = !isMlbb;
+  document.querySelector('.checkout').hidden = !isMlbb;
+  document.getElementById('how').hidden = !isMlbb;
   packageNotice.textContent = isMlbb
     ? 'កញ្ចប់ MLBB ខាងក្រោមជាទិន្នន័យសាកល្បង។ សូមកំណត់តម្លៃពិត មុនបើកលក់។'
     : 'ហ្គេមនេះត្រូវការភ្ជាប់ API អ្នកផ្គត់ផ្គង់ និងកំណត់កញ្ចប់/តម្លៃ មុនអាចទទួលការបញ្ជាទិញបាន។';
