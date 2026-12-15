@@ -26,7 +26,6 @@ const packageCatalog = {
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
-  'Free Fire MAX': [['100','Diamonds'],['310','Diamonds'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
   'FC Mobile': [['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
   'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
