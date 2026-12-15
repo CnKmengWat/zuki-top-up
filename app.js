@@ -30,7 +30,7 @@ gameCards.forEach(card => card.addEventListener('click', () => {
   document.querySelector('.checkout').hidden = !isMlbb;
   document.getElementById('how').hidden = !isMlbb;
   packageNotice.textContent = isMlbb
-    ? 'កញ្ចប់ MLBB ខាងក្រោមជាទិន្នន័យសាកល្បង។ សូមកំណត់តម្លៃពិត មុនបើកលក់។'
+    ? 'កញ្ចប់ និងតម្លៃយោងតាម DiGi Cambodia។ សូមពិនិត្យតម្លៃម្ដងទៀត មុនបើកការលក់ពិត។'
     : 'ហ្គេមនេះត្រូវការភ្ជាប់ API អ្នកផ្គត់ផ្គង់ និងកំណត់កញ្ចប់/តម្លៃ មុនអាចទទួលការបញ្ជាទិញបាន។';
   packageNotice.style.color = isMlbb ? '#f3d99c' : '#ffcf91';
   document.getElementById('playerId').placeholder = isMlbb ? 'បញ្ចូល Player ID' : 'បញ្ចូល Player ID របស់ ' + game;
