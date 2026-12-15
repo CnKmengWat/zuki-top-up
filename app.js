@@ -7,6 +7,8 @@ const summaryPack = document.getElementById('summaryPack');
 const summaryPrice = document.getElementById('summaryPrice');
 const packages = document.getElementById('packages');
 const comingPanel = document.getElementById('comingPanel');
+const passOffers = document.getElementById('passOffers');
+const passNote = document.getElementById('passNote');
 const zoneLabel = document.getElementById('zoneLabel');
 const playerId = document.getElementById('playerId');
 const zoneId = document.getElementById('zoneId');
@@ -28,7 +30,23 @@ const packageCatalog = {
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
   'FC Mobile': [['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
-  'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
+  'Delta Force': [['Monthly Card','កាតប្រចាំខែ']],
+};
+
+// ឈ្មោះ Pass/Subscription ផ្លូវការតាមហ្គេម (មិនកំណត់តម្លៃក្លែងក្លាយ)។
+const officialPassCatalog = {
+  'Mobile Legends: Bang Bang': ['Weekly Diamond Pass','Twilight Pass'],
+  'Free Fire': ['Weekly Membership','Monthly Membership'],
+  'PUBG Mobile': ['PRIME','PRIME PLUS','Royale Pass Elite','Royale Pass Elite Plus'],
+  'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Battle Pass Subscription'],
+  'Honor of Kings': ['Weekly Card Plus'],
+  'Genshin Impact': ['Blessing of the Welkin Moon'],
+  'Honkai: Star Rail': ['Express Supply Pass'],
+  'Roblox': ['Roblox Premium'],
+  'Blood Strike': ['Strike Pass Elite'],
+  'FC Mobile': ['Premium Star Pass'],
+  'eFootball': ['Match Pass — Value','Match Pass — Premium'],
+  'Delta Force': ['Monthly Card'],
 };
 
 function choosePack(pack) {
@@ -60,6 +78,22 @@ function renderPackages(card) {
   if (currentPack) choosePack(currentPack);
 }
 
+function renderOfficialPasses(card) {
+  const names = officialPassCatalog[card.dataset.game] || [];
+  passOffers.innerHTML = '';
+  names.forEach(name => {
+    const item = document.createElement('div');
+    item.className = 'pass-offer';
+    const title = document.createElement('b');
+    title.textContent = name;
+    const price = document.createElement('span');
+    price.textContent = 'តម្លៃសួរ';
+    item.append(title, price);
+    passOffers.appendChild(item);
+  });
+  passNote.textContent = 'ឈ្មោះ Pass តាមប្រភេទផ្លូវការរបស់ហ្គេម។ រយៈពេល និងតម្លៃអាចខុសគ្នាតាមតំបន់ ហើយនឹងបញ្ជាក់ក្រោយភ្ជាប់អ្នកផ្គត់ផ្គង់។';
+}
+
 function chooseGame(card, shouldScroll = true) {
   currentGame = card;
   cards.forEach(item => item.classList.toggle('active', item === card));
@@ -74,7 +108,8 @@ function chooseGame(card, shouldScroll = true) {
   selectedCurrency.textContent = currency;
   summaryGame.textContent = name;
   renderPackages(card);
-  comingPanel.hidden = isDemo;
+  comingPanel.hidden = false;
+  renderOfficialPasses(card);
   zoneLabel.hidden = !isDemo;
   zoneId.required = isDemo;
   zoneId.value = '';
