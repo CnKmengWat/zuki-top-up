@@ -35,18 +35,18 @@ const packageCatalog = {
 
 // ឈ្មោះ Pass/Subscription ផ្លូវការតាមហ្គេម (មិនកំណត់តម្លៃក្លែងក្លាយ)។
 const officialPassCatalog = {
-  'Mobile Legends: Bang Bang': ['Weekly Diamond Pass','Twilight Pass'],
-  'Free Fire': ['Weekly Membership','Monthly Membership'],
+  'Mobile Legends: Bang Bang': ['Weekly Diamond Pass','Twilight Pass','Starlight Membership'],
+  'Free Fire': ['Weekly Membership','Weekly Membership Lite','Monthly Membership','Booyah Pass'],
   'PUBG Mobile': ['PRIME','PRIME PLUS','Royale Pass Elite','Royale Pass Elite Plus'],
-  'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Battle Pass Subscription'],
-  'Honor of Kings': ['Weekly Card Plus'],
+  'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Subscription'],
+  'Honor of Kings': ['Weekly Card','Weekly Card Plus','Monthly Card'],
   'Genshin Impact': ['Blessing of the Welkin Moon'],
   'Honkai: Star Rail': ['Express Supply Pass'],
   'Roblox': ['Roblox Premium'],
-  'Blood Strike': ['Strike Pass Elite'],
-  'FC Mobile': ['Premium Star Pass'],
-  'eFootball': ['Match Pass — Value','Match Pass — Premium'],
-  'Delta Force': ['Monthly Card'],
+  'Blood Strike': ['Strike Pass','Gold'],
+  'FC Mobile': ['Star Pass','FC Points'],
+  'eFootball': ['Match Pass — Value','Match Pass — Premium','eFootball Coins'],
+  'Delta Force': ['Monthly Card','Delta Coins'],
 };
 
 function choosePack(pack) {
@@ -91,7 +91,7 @@ function renderOfficialPasses(card) {
     item.append(title, price);
     passOffers.appendChild(item);
   });
-  passNote.textContent = 'ឈ្មោះ Pass តាមប្រភេទផ្លូវការរបស់ហ្គេម។ រយៈពេល និងតម្លៃអាចខុសគ្នាតាមតំបន់ ហើយនឹងបញ្ជាក់ក្រោយភ្ជាប់អ្នកផ្គត់ផ្គង់។';
+  passNote.textContent = 'បង្ហាញឈ្មោះ Pass និង Membership តាមហ្គេមនីមួយៗ។ ឈ្មោះខ្លះអាចខុសតាម Server/Region; តម្លៃនឹងបញ្ជាក់ក្រោយភ្ជាប់អ្នកផ្គត់ផ្គង់។';
 }
 
 function chooseGame(card, shouldScroll = true) {
