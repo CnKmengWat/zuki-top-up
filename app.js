@@ -94,17 +94,32 @@ const officialPassCatalog = {
   'Delta Force': ['Monthly Card']
 };
 
-function addWeeklyArtwork(item, offerName) {
-  if (!/weekly/i.test(offerName)) return;
-  item.classList.add('has-weekly-art');
-  const isLite = /lite/i.test(offerName);
+const productArtwork = {
+  'Free Fire': {
+    weekly: 'https://www.daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png',
+    lite: 'https://www.daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png'
+  },
+  'Mobile Legends: Bang Bang': {
+    weekly: 'https://www.daddytopup.com/storage/products/01KBA7W3QJTNT8JMGFCB1CYBX3.png'
+  },
+  'PUBG Mobile': {
+    weekly: 'https://www.daddytopup.com/storage/products/01KF80D88APR6VF733PAH4D6BG.jpg'
+  },
+  'Honor of Kings': {
+    weekly: 'https://www.daddytopup.com/storage/products/01KBT78XEK26915X9CCTVZ41DG.png'
+  }
+};
+
+function addProductArtwork(item, game, offerName) {
+  item.classList.add('has-product-art');
   const art = document.createElement('img');
-  art.className = 'weekly-art-image';
+  art.className = 'product-art-image';
   art.alt = offerName + ' artwork';
   art.loading = 'lazy';
-  art.src = isLite
-    ? 'https://www.daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png'
-    : 'https://www.daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png';
+  const gameArt = productArtwork[game] || {};
+  art.src = /weekly/i.test(offerName)
+    ? (/lite/i.test(offerName) && gameArt.lite ? gameArt.lite : (gameArt.weekly || currentGame?.querySelector('.cover img')?.src))
+    : (currentGame?.querySelector('.cover img')?.src || '');
   item.appendChild(art);
 }
 
@@ -160,7 +175,7 @@ function renderOfficialPasses(card) {
         title.textContent = (offer.hot ? '🔥 ' : '') + offer.name;
         const price = document.createElement('span');
         price.textContent = offer.soldOut ? 'Sold out' : offer.price;
-        addWeeklyArtwork(item, offer.name);
+        addProductArtwork(item, card.dataset.game, offer.name);
         item.append(title, price);
         if (!offer.soldOut) item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:offer.name,price:offer.price}}; summaryPack.textContent = offer.name; summaryPrice.textContent = offer.price; });
         if (offer.level || offer.detail) {
@@ -189,7 +204,7 @@ function renderOfficialPasses(card) {
         title.textContent = offer.name;
         price.textContent = offer.price || 'តម្លៃមិនទាន់កំណត់';
       }
-      addWeeklyArtwork(item, typeof offer === 'string' ? offer : offer.name);
+      addProductArtwork(item, card.dataset.game, typeof offer === 'string' ? offer : offer.name);
       item.append(title, price);
       item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:title.textContent,price:price.textContent}}; summaryPack.textContent = title.textContent; summaryPrice.textContent = price.textContent; });
       passOffers.appendChild(item);
