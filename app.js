@@ -18,70 +18,77 @@ let currentGame = cards[0];
 let currentPack = null;
 
 // តម្លៃលក់ដែលបានកំណត់តាមបញ្ជីរបស់ម្ចាស់ ZUKI TOP UP។
+// តម្លៃ និងឈ្មោះកញ្ចប់យោងតាមទំព័រហ្គេមរបស់ Daddy Topup ដែលបានពិនិត្យ។
 const packageCatalog = {
-  'Mobile Legends: Bang Bang': [['14','Diamonds'],['42','Diamonds','$0.87'],['78+8','Diamonds','$1.39'],['156','Diamonds'],['234','Diamonds'],['625','Diamonds'],['1,250','Diamonds'],['2,500','Diamonds']],
-  'Free Fire': [['25','Diamonds','$0.29'],['100','Diamonds','$0.99'],['310','Diamonds','$2.89'],['520','Diamonds','$4.79'],['1,060','Diamonds','$9.49'],['2,180','Diamonds','$19.40'],['5,600','Diamonds','$46.99'],['11,500','Diamonds','$96.99']],
-  'PUBG Mobile': [['60','UC','$0.96'],['300+25','UC','$4.68'],['660','UC','$9.56'],['1,800','UC'],['3,850','UC'],['8,100','UC']],
-  'Call of Duty: Mobile': [['115','CP','$1.29'],['253','CP','$2.59'],['529','CP','$5.19'],['794','CP','$7.79'],['1,053','CP','$10.39'],['1,323','CP','$12.99'],['2,760','CP','$25.99']],
-  'Honor of Kings': [['16','Tokens'],['80','Tokens','$0.99'],['240','Tokens'],['400','Tokens'],['560','Tokens'],['830','Tokens'],['1,245','Tokens'],['2,508','Tokens']],
-  'Genshin Impact': [['60','Genesis Crystals','$1.10'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
+  'Mobile Legends: Bang Bang': [
+    ['55','Diamonds','$0.88'],['86','Diamonds','$1.37'],['165','Diamonds','$2.69'],['172','Diamonds','$2.79'],
+    ['257','Diamonds','$3.98'],['429','Diamonds','$6.59'],['565','Diamonds','$8.59'],['600','Diamonds','$9.19'],
+    ['706','Diamonds','$10.59'],['878','Diamonds','$13.59'],['963','Diamonds','$14.69'],['1,060','Diamonds','$15.99'],
+    ['1,412','Diamonds','$21.99'],['1,584','Diamonds','$23.99'],['1,842','Diamonds','$27.99'],['2,281','Diamonds','$33.99'],
+    ['2,901','Diamonds','$42.99'],['3,774','Diamonds','$54.99'],['4,480','Diamonds','$65.99'],['5,532','Diamonds','$78.99'],
+    ['6,238','Diamonds','$88.99'],['6,944','Diamonds','$98.99'],['7,727','Diamonds','$109.99'],['9,288','Diamonds','$129.99'],
+    ['11,483','Diamonds','$159.99'],['18,576','Diamonds','$255.99'],['27,864','Diamonds','$379.99']
+  ],
+  'Free Fire': [
+    ['25','Diamonds','$0.29'],['100','Diamonds','$0.95'],['310','Diamonds','$2.99'],['520','Diamonds','$4.50'],
+    ['1,060','Diamonds','$8.60'],['2,180','Diamonds','$16.99'],['5,600','Diamonds','$43.99'],['11,500','Diamonds','$87.99']
+  ],
+  'PUBG Mobile': [
+    ['60','UC','$0.99'],['325','UC','$4.89'],['660','UC','$9.49'],['1,800','UC','$23.49'],
+    ['3,850','UC','$46.99'],['8,100','UC','$93.99'],['8,100','UC (Slow)','$89.99']
+  ],
+  'Honor of Kings': [
+    ['16','Tokens','$0.25'],['240','Tokens','$2.89'],['400','Tokens','$4.69'],['560','Tokens','$6.49'],
+    ['830','Tokens','$9.49'],['1,245','Tokens','$13.99'],['2,508','Tokens','$27.49'],['4,180','Tokens','$45.49'],['8,360','Tokens','$88.99']
+  ],
+  'Genshin Impact': [['60','Genesis Crystals'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
-  'FC Mobile': [['40','FC Points','$0.41'],['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points'],['12,000','FC Points']],
+  'Call of Duty: Mobile': [['80','CP'],['400','CP'],['800','CP'],['2,000','CP']],
+  'FC Mobile': [['40','FC Points'],['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points'],['12,000','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
-  'Delta Force': [['60','Coins','$0.81'],['300','Coins'],['680','Coins'],['1,280','Coins'],['3,280','Coins']],
+  'Delta Force': [['60','Coins'],['300','Coins'],['680','Coins'],['1,280','Coins'],['3,280','Coins']],
 };
 
-// តម្លៃ Pass ដែលមានប្រភពតម្លៃបញ្ជាក់នៅកម្ពុជា។
+// Best-selling និង Pass តម្លៃដែលបានឃើញលើ Daddy Topup។
 const officialPassCatalog = {
   'Mobile Legends: Bang Bang': [
-    {name:'Weekly Pass',price:'$1.75'},
-    {name:'Weekly Elite Pack',price:'$0.89'},
-    {name:'Weekly Pass + 172 Diamonds',price:'$4.49'},
-    {name:'Monthly Elite Pack',price:'$4.55'},
-    {name:'Weekly Pass ×3',price:'$5.19'},
-    {name:'Twilight Pass',price:'$8.99'}
+    {name:'Twilight Pass',price:'$8.49'},{name:'514 Diamonds',price:'$7.89'},{name:'343 Diamonds',price:'$5.29'},
+    {name:'Monthly Elite Pack',price:'$4.49'},{name:'275 Diamonds',price:'$4.19'},{name:'Weekly Pass',price:'$1.65'},
+    {name:'Weekly Elite Pack',price:'$0.99'}
   ],
   'Free Fire': [
     {section:'Bundle Deals',items:[
-      {name:'Weekly Lite ×2',price:'$0.70'},{name:'Weekly Lite ×3',price:'$1.05'},{name:'Weekly Lite ×5',price:'$1.75'},
-      {name:'Weekly ×2',price:'$3.18'},{name:'Weekly ×3',price:'$4.77'},{name:'Weekly ×5',price:'$7.95'},
-      {name:'Monthly ×2',price:'$15.36'},{name:'Monthly ×3',price:'$23.04'},{name:'Monthly ×5',price:'$38.40'},
-      {name:'Monthly Pass ×10',price:'$76.80'},{name:'Monthly + Weekly + Weekly Lite',price:'$9.62',detail:'3 items'}
+      {name:'Weekly Lite x2',price:'$0.70'},{name:'Weekly Lite x3',price:'$1.05'},{name:'Weekly Lite x5',price:'$1.75'},
+      {name:'Weekly x2',price:'$3.30'},{name:'Weekly x3',price:'$4.95'},{name:'Weekly x5',price:'$8.25'},
+      {name:'Monthly x2',price:'$15.38'},{name:'Monthly x3',price:'$23.07'},{name:'Monthly x5',price:'$38.45'},
+      {name:'Monthly Pass x10',price:'$76.90'},{name:'Monthly + Weekly + WeeklyLite',price:'$9.69',detail:'3 items'}
     ]},
     {section:'Best Selling',items:[
-      {name:'Monthly Pass',price:'$7.68',hot:true},
-      {name:'Monthly Pass — Discount',price:'$7.59',hot:true},
-      {name:'Monthly Pass — Discount',price:'$7.39',hot:true},
-      {name:'Monthly Pass — Discount (Level 1+)',price:'$7.29',hot:true,level:'Level 1',soldOut:true},
-      {name:'Monthly Pass — Discount (Level 2+)',price:'$7.28',hot:true,level:'Level 2',soldOut:true},
-      {name:'Monthly Pass — Discount (Level 3+)',price:'$6.99',hot:true,level:'Level 3'},
-      {name:'Monthly Pass (Level 4+)',price:'$2.00',hot:true,level:'Level 4'},
-      {name:'Weekly Pass',price:'$1.59',hot:true},
-      {name:'Weekly Pass — Discount',price:'$1.49',hot:true,soldOut:true},
-      {name:'Level Up Lv 30',price:'$1.10',hot:true},
-      {name:'Level Up Lv 25',price:'$0.79',hot:true},
-      {name:'Level Up Lv 20',price:'$0.79',hot:true},
-      {name:'Level Up Lv 15',price:'$0.79',hot:true},
-      {name:'Level Up Lv 10',price:'$0.79',hot:true},
-      {name:'Level Up Lv 6',price:'$0.39',hot:true},
-      {name:'Weekly Lite',price:'$0.35',hot:true},
-      {name:'Weekly Pass (Level 3+)',price:'$0.10',hot:true,level:'Level 3'}
+      {name:'Monthly Pass',price:'$7.69',hot:true},{name:'Weekly Pass',price:'$1.65',hot:true},
+      {name:'Level Up Lv 30',price:'$1.10',hot:true},{name:'Level Up Lv 10',price:'$0.79',hot:true},
+      {name:'Level Up Lv 15',price:'$0.79',hot:true},{name:'Level Up Lv 20',price:'$0.79',hot:true},
+      {name:'Level Up Lv 25',price:'$0.79',hot:true},{name:'Level Up Lv 6',price:'$0.39',hot:true},
+      {name:'Weekly Lite',price:'$0.35',hot:true}
     ]}
   ],
   'PUBG Mobile': [
-    {name:'PRIME PLUS 1 ខែ',price:'$9.27'},
-    {name:'PRIME PLUS 3 ខែ',price:'$27.79'}
+    {name:'Prime Plus (1 Month)',price:'$9.99'},{name:'Mythic Emblem Pack',price:'$4.99'},
+    {name:'Weekly Mythic Emblem Value Pack',price:'$3.99'},{name:'Weekly Deal Pack 2',price:'$2.99'},
+    {name:'Upgradable Firearm Materials Pack',price:'$2.99'},{name:'First Purchase Pack',price:'$0.99'},
+    {name:'Weekly Deal Pack 1',price:'$0.99'},{name:'Prime (1 Month)',price:'$0.99'}
   ],
-  'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Subscription'],
-  'Honor of Kings': ['Weekly Card','Weekly Card Plus','Monthly Card'],
-  'Genshin Impact': [
-    {name:'Welkin Moon',price:'$5.95'}
+  'Honor of Kings': [
+    {name:'Weekly Card Plus',price:'$3.29'},{name:'Premium Purchase Rebate Pack',price:'$1.49'},
+    {name:'Weekly Card',price:'$1.10'},{name:'Double Token Lucky Bag',price:'$0.49'},
+    {name:'Honor Point Value Pack',price:'$0.49'},{name:'Standard Purchase Rebate Pack',price:'$0.49'}
   ],
+  'Genshin Impact': [{name:'Welkin Moon'}],
   'Honkai: Star Rail': ['Express Supply Pass'],
   'Roblox': ['Roblox Premium'],
   'Blood Strike': ['Strike Pass'],
+  'Call of Duty: Mobile': ['Battle Pass'],
   'FC Mobile': ['Star Pass'],
   'eFootball': ['Match Pass — Value','Match Pass — Premium'],
   'Delta Force': ['Monthly Card']
