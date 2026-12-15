@@ -19,10 +19,10 @@ let currentPack = null;
 
 // កញ្ចប់តាមប្រភេទរូបិយប័ណ្ណរបស់ហ្គេមនីមួយៗ។ តម្លៃក្រៅពី MLBB មិនទាន់កំណត់ទេ។
 const packageCatalog = {
-  'Mobile Legends: Bang Bang': [['86','Diamonds','$1.39'],['172','Diamonds','$2.79'],['257','Diamonds','$3.99'],['514','Diamonds','$8.05'],['600','Diamonds','$9.39'],['706','Diamonds','$10.85'],['792','Diamonds','$12.25'],['878','Diamonds','$13.59'],['Weekly','Pass','$0.89'],['Twilight','Pass','$8.99']],
+  'Mobile Legends: Bang Bang': [['42','Diamonds','$0.87'],['86','Diamonds','$1.39'],['172','Diamonds','$2.79'],['257','Diamonds','$3.99'],['514','Diamonds','$8.05'],['600','Diamonds','$9.39'],['706','Diamonds','$10.85'],['792','Diamonds','$12.25'],['878','Diamonds','$13.59']],
   'Free Fire': [['100','Diamonds'],['310','Diamonds'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
-  'PUBG Mobile': [['60','UC'],['325','UC'],['660','UC'],['1,800','UC'],['3,850','UC'],['8,100','UC']],
-  'Call of Duty: Mobile': [['80','CP'],['400','CP'],['800','CP'],['2,000','CP'],['4,000','CP'],['8,000','CP']],
+  'PUBG Mobile': [['60','UC','$0.96'],['325','UC','$4.68'],['660','UC','$9.56']],
+  'Call of Duty: Mobile': [['115','CP','$1.29'],['253','CP','$2.59'],['529','CP','$5.19'],['794','CP','$7.79'],['1,053','CP','$10.39'],['1,323','CP','$12.99'],['2,760','CP','$25.99']],
   'Honor of Kings': [['80','Tokens'],['400','Tokens'],['800','Tokens'],['1,200','Tokens'],['2,400','Tokens'],['4,000','Tokens']],
   'Genshin Impact': [['60','Genesis Crystals'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
@@ -33,20 +33,36 @@ const packageCatalog = {
   'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
 };
 
-// ឈ្មោះ Pass/Subscription ផ្លូវការតាមហ្គេម (មិនកំណត់តម្លៃក្លែងក្លាយ)។
+// តម្លៃ Pass ដែលមានប្រភពតម្លៃបញ្ជាក់នៅកម្ពុជា។
 const officialPassCatalog = {
-  'Mobile Legends: Bang Bang': ['Weekly Diamond Pass','Twilight Pass','Starlight Membership'],
+  'Mobile Legends: Bang Bang': [
+    {name:'Weekly Pass',price:'$1.75'},
+    {name:'Weekly Elite Pack',price:'$0.89'},
+    {name:'Weekly Pass + 172 Diamonds',price:'$4.49'},
+    {name:'Monthly Elite Pack',price:'$4.55'},
+    {name:'Weekly Pass ×3',price:'$5.19'},
+    {name:'Twilight Pass',price:'$8.99'}
+  ],
   'Free Fire': ['Weekly Membership','Weekly Membership Lite','Monthly Membership','Booyah Pass'],
-  'PUBG Mobile': ['PRIME','PRIME PLUS','Royale Pass Elite','Royale Pass Elite Plus'],
+  'PUBG Mobile': [
+    {name:'Prime 1 Month',price:'$0.93'},
+    {name:'Prime 3 Months',price:'$2.78'},
+    {name:'Prime 6 Months',price:'$5.56'},
+    {name:'Prime 12 Months',price:'$11.12'},
+    {name:'Prime Plus 1 Month',price:'$9.27'},
+    {name:'Elite Pass LV1–50',price:'$5.58'},
+    {name:'Elite Pass LV1–100',price:'$11.26'},
+    {name:'Elite Pass Plus LV1–100',price:'$27.35'}
+  ],
   'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Subscription'],
   'Honor of Kings': ['Weekly Card','Weekly Card Plus','Monthly Card'],
   'Genshin Impact': ['Blessing of the Welkin Moon'],
   'Honkai: Star Rail': ['Express Supply Pass'],
   'Roblox': ['Roblox Premium'],
-  'Blood Strike': ['Strike Pass','Gold'],
-  'FC Mobile': ['Star Pass','FC Points'],
-  'eFootball': ['Match Pass — Value','Match Pass — Premium','eFootball Coins'],
-  'Delta Force': ['Monthly Card','Delta Coins'],
+  'Blood Strike': ['Strike Pass'],
+  'FC Mobile': ['Star Pass'],
+  'eFootball': ['Match Pass — Value','Match Pass — Premium'],
+  'Delta Force': ['Monthly Card']
 };
 
 function choosePack(pack) {
@@ -70,7 +86,7 @@ function renderPackages(card) {
     button.innerHTML = '<b></b><small></small><strong></strong>';
     button.querySelector('b').textContent = amount;
     button.querySelector('small').textContent = unit;
-    button.querySelector('strong').textContent = price || 'តម្លៃសួរ';
+    button.querySelector('strong').textContent = price || 'កំពុងផ្ទៀងផ្ទាត់';
     button.addEventListener('click', () => choosePack(button));
     packages.appendChild(button);
     if (index === 0) currentPack = button;
@@ -87,11 +103,12 @@ function renderOfficialPasses(card) {
     const title = document.createElement('b');
     title.textContent = name;
     const price = document.createElement('span');
-    price.textContent = 'តម្លៃសួរ';
+    price.textContent = typeof name === 'string' ? 'កំពុងផ្ទៀងផ្ទាត់' : (name.price || 'កំពុងផ្ទៀងផ្ទាត់');
+    if (typeof name !== 'string') title.textContent = name.name;
     item.append(title, price);
     passOffers.appendChild(item);
   });
-  passNote.textContent = 'បង្ហាញឈ្មោះ Pass និង Membership តាមហ្គេមនីមួយៗ។ ឈ្មោះខ្លះអាចខុសតាម Server/Region; តម្លៃនឹងបញ្ជាក់ក្រោយភ្ជាប់អ្នកផ្គត់ផ្គង់។';
+  passNote.textContent = 'តម្លៃយោងទីផ្សារកម្ពុជា។ តម្លៃអាចប្រែប្រួលតាម Server/Region និងអ្នកផ្គត់ផ្គង់; សូមផ្ទៀងផ្ទាត់មុនបញ្ជាទិញ។';
 }
 
 function chooseGame(card, shouldScroll = true) {
