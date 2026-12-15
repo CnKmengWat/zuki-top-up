@@ -17,20 +17,20 @@ const orderBtn = document.getElementById('orderBtn');
 let currentGame = cards[0];
 let currentPack = null;
 
-// កញ្ចប់តាមប្រភេទរូបិយប័ណ្ណរបស់ហ្គេមនីមួយៗ។ តម្លៃក្រៅពី MLBB មិនទាន់កំណត់ទេ។
+// តម្លៃលក់ដែលបានកំណត់តាមបញ្ជីរបស់ម្ចាស់ ZUKI TOP UP។
 const packageCatalog = {
   'Mobile Legends: Bang Bang': [['42','Diamonds','$0.87'],['86','Diamonds','$1.39'],['172','Diamonds','$2.79'],['257','Diamonds','$3.99'],['514','Diamonds','$8.05'],['600','Diamonds','$9.39'],['706','Diamonds','$10.85'],['792','Diamonds','$12.25'],['878','Diamonds','$13.59']],
-  'Free Fire': [['100','Diamonds'],['310','Diamonds'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
+  'Free Fire': [['100','Diamonds','$0.98'],['310','Diamonds','$2.95'],['520','Diamonds'],['1,060','Diamonds'],['2,180','Diamonds'],['5,600','Diamonds']],
   'PUBG Mobile': [['60','UC','$0.96'],['325','UC','$4.68'],['660','UC','$9.56']],
   'Call of Duty: Mobile': [['115','CP','$1.29'],['253','CP','$2.59'],['529','CP','$5.19'],['794','CP','$7.79'],['1,053','CP','$10.39'],['1,323','CP','$12.99'],['2,760','CP','$25.99']],
-  'Honor of Kings': [['80','Tokens'],['400','Tokens'],['800','Tokens'],['1,200','Tokens'],['2,400','Tokens'],['4,000','Tokens']],
-  'Genshin Impact': [['60','Genesis Crystals'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
+  'Honor of Kings': [['80','Tokens','$0.99'],['400','Tokens'],['800','Tokens'],['1,200','Tokens'],['2,400','Tokens'],['4,000','Tokens']],
+  'Genshin Impact': [['60','Crystals','$1.10'],['300','Crystals'],['980','Crystals'],['1,980','Crystals'],['3,280','Crystals'],['6,480','Crystals']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
-  'FC Mobile': [['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points']],
+  'FC Mobile': [['39','Points','$0.41'],['100','Points'],['500','Points'],['1,050','Points'],['2,200','Points'],['5,750','Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
-  'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
+  'Delta Force': [['60','Coins','$0.81'],['300','Coins'],['680','Coins'],['1,280','Coins'],['3,280','Coins']],
 };
 
 // តម្លៃ Pass ដែលមានប្រភពតម្លៃបញ្ជាក់នៅកម្ពុជា។
@@ -43,20 +43,19 @@ const officialPassCatalog = {
     {name:'Weekly Pass ×3',price:'$5.19'},
     {name:'Twilight Pass',price:'$8.99'}
   ],
-  'Free Fire': ['Weekly Membership','Weekly Membership Lite','Monthly Membership','Booyah Pass'],
+  'Free Fire': [
+    {name:'Weekly Membership',price:'$1.68'},
+    'Weekly Membership Lite','Monthly Membership','Booyah Pass'
+  ],
   'PUBG Mobile': [
-    {name:'Prime 1 Month',price:'$0.93'},
-    {name:'Prime 3 Months',price:'$2.78'},
-    {name:'Prime 6 Months',price:'$5.56'},
-    {name:'Prime 12 Months',price:'$11.12'},
-    {name:'Prime Plus 1 Month',price:'$9.27'},
-    {name:'Elite Pass LV1–50',price:'$5.58'},
-    {name:'Elite Pass LV1–100',price:'$11.26'},
-    {name:'Elite Pass Plus LV1–100',price:'$27.35'}
+    {name:'PRIME PLUS 1 ខែ',price:'$9.27'},
+    {name:'PRIME PLUS 3 ខែ',price:'$27.79'}
   ],
   'Call of Duty: Mobile': ['Premium Battle Pass','Ground Forces Subscription'],
   'Honor of Kings': ['Weekly Card','Weekly Card Plus','Monthly Card'],
-  'Genshin Impact': ['Blessing of the Welkin Moon'],
+  'Genshin Impact': [
+    {name:'Welkin Moon',price:'$5.95'}
+  ],
   'Honkai: Star Rail': ['Express Supply Pass'],
   'Roblox': ['Roblox Premium'],
   'Blood Strike': ['Strike Pass'],
