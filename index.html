@@ -15,9 +15,10 @@
 <header class="topbar">
   <a class="brand" href="#home" aria-label="ZUKI TOP UP home"><span class="brand-mark">Z</span><span class="brand-copy">ZUKI <b>TOP UP</b><small>GAME CREDIT STORE</small></span></a>
   <nav><a href="#games">ហ្គេមទាំងអស់</a><a href="#topup">បញ្ចូលទឹកប្រាក់</a><a href="#how">របៀបទិញ</a><a href="#support">ជំនួយ</a></nav>
-  <a class="header-cta" href="#games">ចាប់ផ្ដើម <span>↗</span></a>
+  <div class="account-actions"><a class="login-link" href="#account">Login</a><a class="signup-link" href="#account">Sign up</a></div>
 </header>
 <main id="home">
+  <section class="trust-strip" aria-label="Why choose ZUKI TOP UP"><div><b>WHY CHOOSE ZUKI TOP UP?</b><span>ហាង Top Up សម្រាប់អ្នកលេងហ្គេមនៅកម្ពុជា</span></div><div class="trust-points"><span>⚡ ងាយស្រួលប្រើ</span><span>🔒 ការពារព័ត៌មានគណនី</span><span>🇰🇭 គាំទ្រ KHQR</span></div></section>
   <section class="hero">
     <div class="hero-copy">
       <div class="hero-tag"><span></span> YOUR GAME. YOUR POWER.</div>
@@ -33,8 +34,14 @@
     </div>
   </section>
 
+  <section class="featured-section" aria-label="Featured Games"><div class="section-heading"><div><span class="eyebrow">POPULAR PICKS</span><h2>Featured Games</h2><p>ហ្គេមពេញនិយមដែលអ្នកអាចជ្រើសរើសបាន។</p></div></div><div class="featured-grid">
+    <button class="featured-card" data-target-game="Free Fire"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg" alt="Free Fire"><span><b>FREE FIRE KH/MY/SG</b><small>Featured · TOP UP ↗</small></span></button>
+    <button class="featured-card" data-target-game="Honor of Kings"><img src="https://cdn.framebin.co/api/public/icons/img/iv-332e8c5a-582" alt="Honor of Kings"><span><b>HONOR OF KINGS</b><small>Featured · TOP UP ↗</small></span></button>
+    <button class="featured-card" data-target-game="Mobile Legends: Bang Bang"><img src="https://cardmarkaz.com/topup/mlbb.webp" alt="Mobile Legends"><span><b>MOBILE LEGENDS</b><small>Featured · TOP UP ↗</small></span></button>
+    <button class="featured-card" data-target-game="PUBG Mobile"><img src="https://st.downzen.com/dzni/photos/pubg-mobile-iphone-430-f8ed8b.jpg" alt="PUBG Mobile"><span><b>PUBG MOBILE</b><small>Featured · TOP UP ↗</small></span></button>
+  </div></section>
   <section class="catalog" id="games">
-    <div class="section-heading"><div><span class="eyebrow">EXPLORE THE STORE</span><h2>ជ្រើសរើសហ្គេមរបស់អ្នក</h2><p>ចុចលើរូបហ្គេម ឬប៊ូតុង Top Up ដើម្បីបន្ត។</p></div><div class="catalog-count"><b>12</b><span>GAMES</span></div></div>
+    <div class="section-heading"><div><span class="eyebrow">ALL GAMES</span><h2>ហ្គេមទាំងអស់</h2><p>ជ្រើសរើសហ្គេម រួចចុច TOP UP ដើម្បីមើលកញ្ចប់។</p></div><div class="catalog-count"><b>12</b><span>GAMES</span></div></div>
     <div class="game-grid" id="gameGrid">
       <button class="game-card active" data-game="Mobile Legends: Bang Bang" data-short="Mobile Legends" data-currency="MLBB Diamonds" data-status="demo" data-image="https://cardmarkaz.com/topup/mlbb.webp"><span class="cover"><img src="https://cardmarkaz.com/topup/mlbb.webp" alt="Mobile Legends artwork" loading="lazy"><i class="game-state live">DEMO</i></span><span class="game-info"><b>Mobile Legends</b><small>MLBB Diamonds</small><strong>TOP UP <span>↗</span></strong></span></button>
       <button class="game-card" data-game="Free Fire" data-short="Free Fire" data-currency="Diamonds" data-status="soon" data-image="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg"><span class="cover"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg" alt="Free Fire artwork" loading="lazy"><i class="game-state">SOON</i></span><span class="game-info"><b>Free Fire</b><small>Diamonds</small><strong>TOP UP <span>↗</span></strong></span></button>
@@ -86,9 +93,11 @@
     </div>
   </section>
 
+  <section class="payment-accepted" aria-label="We accept"><span class="eyebrow">WE ACCEPT</span><h2>We accept:</h2><div class="payment-chip"><b>KHQR</b><span>ទូទាត់តាម KHQR / Bakong</span></div></section>
   <section class="how" id="how"><div class="section-heading"><div><span class="eyebrow">HOW IT WORKS</span><h2>របៀបទិញងាយៗ</h2></div></div><div class="how-grid"><article><span>01</span><b>ជ្រើសរើសហ្គេម</b><p>ចុចលើរូបហ្គេមដែលអ្នកចង់បញ្ចូល។</p></article><article><span>02</span><b>បញ្ចូល Player ID</b><p>បំពេញព័ត៌មានគណនីហ្គេមឲ្យបានត្រឹមត្រូវ។</p></article><article><span>03</span><b>ជ្រើសកញ្ចប់</b><p>ជ្រើសរើសចំនួនពេជ្រ ឬ Credits ដែលត្រូវការ។</p></article><article><span>04</span><b>បង់ប្រាក់</b><p>បន្តទៅការទូទាត់ នៅពេលប្រព័ន្ធត្រូវបានភ្ជាប់។</p></article></div></section>
   <section class="support" id="support"><div><span class="eyebrow">NEED HELP?</span><h2>ត្រូវការជំនួយ?</h2><p>ទាក់ទងក្រុមការងារ ZUKI TOP UP ប្រសិនបើអ្នកមានសំណួរ។</p></div><a href="mailto:support@example.com" class="support-link">ទាក់ទងមកយើង <span>↗</span></a></section>
 </main>
+<section class="account-anchor" id="account"><b>គណនី ZUKI TOP UP</b><span>មុខងារ Login និង Sign up នឹងបើកនៅពេលភ្ជាប់ប្រព័ន្ធគណនី។</span></section>
 <footer><a class="footer-brand" href="#home">ZUKI <b>TOP UP</b></a><span>© 2026 ZUKI TOP UP · Independent game top-up store concept.</span></footer>
 <script src="app.js?v=13"></script>
 </body>
