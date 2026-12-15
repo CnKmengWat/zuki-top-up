@@ -131,13 +131,16 @@ function renderOfficialPasses(card) {
       const grid = document.createElement('div');
       grid.className = 'offer-grid';
       group.items.forEach(offer => {
-        const item = document.createElement('div');
-        item.className = 'pass-offer' + (offer.soldOut ? ' sold-out' : '');
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'pass-offer offer-select' + (offer.soldOut ? ' sold-out' : '');
+        item.disabled = !!offer.soldOut;
         const title = document.createElement('b');
         title.textContent = (offer.hot ? '🔥 ' : '') + offer.name;
         const price = document.createElement('span');
         price.textContent = offer.soldOut ? 'Sold out' : offer.price;
         item.append(title, price);
+        if (!offer.soldOut) item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:offer.name,price:offer.price}}; summaryPack.textContent = offer.name; summaryPrice.textContent = offer.price; });
         if (offer.level || offer.detail) {
           const note = document.createElement('small');
           note.textContent = offer.level ? 'Requires ' + offer.level : offer.detail;
@@ -152,8 +155,9 @@ function renderOfficialPasses(card) {
   } else {
     passOffers.classList.remove('free-fire-offers');
     offers.forEach(offer => {
-      const item = document.createElement('div');
-      item.className = 'pass-offer';
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'pass-offer offer-select';
       const title = document.createElement('b');
       const price = document.createElement('span');
       if (typeof offer === 'string') {
@@ -164,6 +168,7 @@ function renderOfficialPasses(card) {
         price.textContent = offer.price || 'តម្លៃមិនទាន់កំណត់';
       }
       item.append(title, price);
+      item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:title.textContent,price:price.textContent}}; summaryPack.textContent = title.textContent; summaryPrice.textContent = price.textContent; });
       passOffers.appendChild(item);
     });
     passNote.textContent = 'ជ្រើសរើសកញ្ចប់ Pass របស់ហ្គេម។ តម្លៃដែលមិនទាន់បានបញ្ជាក់នឹងមិនបង្ហាញជាតម្លៃស្មានទេ។';
