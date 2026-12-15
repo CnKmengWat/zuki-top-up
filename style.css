@@ -10,3 +10,14 @@ main{max-width:1160px;margin:auto;padding:0 24px}.hero{min-height:430px;display:
 @media(max-width:900px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topup-layout{grid-template-columns:1fr 1fr}.payment-box{grid-column:1/-1}.how-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.topbar{height:65px;padding:0 16px}nav{display:none}.header-cta{font-size:10px;padding:9px 11px}main{padding:0 15px}.hero{grid-template-columns:1fr;padding:42px 4px 30px;gap:0}.hero h1{font-size:43px}.hero-visual{height:220px}.hero-emblem{width:150px;height:150px;border-radius:36px}.hero-emblem span{font-size:95px}.hero-emblem small{font-size:10px}.orbit-one{width:245px;height:175px}.orbit-two{width:175px;height:245px}.chip-top{right:10px;top:10px}.chip-bottom{left:8px;bottom:8px}.hero-points{font-size:9px;gap:10px}.catalog{padding:45px 0}.section-heading h2,.topup-heading h2{font-size:23px}.catalog-count{width:56px;height:56px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:125px}.game-info b{font-size:11px}.game-info strong{font-size:9px}.topup-heading{align-items:flex-start;flex-direction:column}.selected-game{width:100%}.topup-layout{grid-template-columns:1fr}.payment-box{grid-column:auto}.topup-box{padding:17px}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}.how-grid{grid-template-columns:repeat(2,1fr);gap:8px}.how-grid article{padding:13px}.support{align-items:flex-start;flex-direction:column;padding:20px}.support-link{width:100%;text-align:center}footer{padding:20px 15px;flex-direction:column;text-align:center}}
 @media(max-width:360px){.game-grid{gap:7px}.cover{height:105px}.game-card{padding:7px}.game-info{padding:9px 1px}.game-info b{font-size:10px}}
+
+/* Free Fire KH/MY/SG supplier-style catalog */
+.free-fire-offers{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+.offer-section{min-width:0}
+.offer-section h3{margin:0 0 10px;color:var(--gold2);font:700 15px Rajdhani;letter-spacing:1px;text-align:left}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.offer-section .pass-offer{min-height:68px;justify-content:space-between}
+.pass-offer small{font-size:9px;color:#a39b8b}
+.pass-offer.sold-out{opacity:.48;border-style:dashed}
+.pass-offer.sold-out span{color:#ff9b91}
+@media(min-width:900px){.free-fire-offers .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
