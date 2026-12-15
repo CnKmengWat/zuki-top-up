@@ -276,3 +276,10 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:18px;fl
 .pass-offer.has-product-art>b{font-size:11px;line-height:1.4}
 .pass-offer.has-product-art>span{font-size:10px;color:var(--gold2);font-weight:700}
 @media(max-width:520px){.pass-offer.has-product-art{min-height:100px;padding-left:102px}.product-art-image{width:86px;height:82px;left:7px}}
+
+/* Per-game top-up guide shown after selecting a game */
+.game-guide{display:grid;grid-template-columns:1fr auto;gap:12px 22px;margin:0 0 16px;padding:18px 20px;border:1px solid #75592e;border-radius:13px;background:linear-gradient(120deg,#211a10,#151720 70%)}
+.guide-heading{display:grid;gap:5px}.guide-heading h3{margin:0;color:#ffe2a1;font-size:16px}.guide-heading span,.guide-note{font-size:11px;color:#b9b3a6}
+.game-guide ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-left:20px;margin:4px 0;color:#e0e1e5;font-size:11px;line-height:1.8}
+.guide-note{grid-column:1/-1;margin:0;color:#e8c77f}
+@media(max-width:600px){.game-guide{grid-template-columns:1fr;padding:15px}.game-guide ol{grid-template-columns:1fr;gap:4px}.guide-heading h3{font-size:14px}}
