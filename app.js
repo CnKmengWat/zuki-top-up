@@ -97,10 +97,14 @@ const officialPassCatalog = {
 function addWeeklyArtwork(item, offerName) {
   if (!/weekly/i.test(offerName)) return;
   item.classList.add('has-weekly-art');
-  const art = document.createElement('span');
-  art.className = 'weekly-art';
-  art.setAttribute('aria-label', 'Weekly Pass');
-  art.innerHTML = '<span class="weekly-art-icon">7</span><span class="weekly-art-copy"><b>WEEKLY</b><small>PASS</small></span>';
+  const isLite = /lite/i.test(offerName);
+  const art = document.createElement('img');
+  art.className = 'weekly-art-image';
+  art.alt = offerName + ' artwork';
+  art.loading = 'lazy';
+  art.src = isLite
+    ? 'https://www.daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png'
+    : 'https://www.daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png';
   item.appendChild(art);
 }
 
