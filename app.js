@@ -225,3 +225,10 @@ orderBtn.addEventListener('click', () => {
   result.textContent = 'ព័ត៌មានត្រូវបានបំពេញ៖ ' + player + ' (' + zone + ') · ' + (currentPack?.dataset.pack || '') + ' · ' + payment + '។ នេះគ្រាន់តែជា DEMO មិនទាន់មានការទូទាត់ ឬបញ្ចូលពេជ្រពិតទេ។';
 });
 chooseGame(cards[0], false);
+
+document.querySelectorAll('.featured-card').forEach(button => {
+  button.addEventListener('click', () => {
+    const target = cards.find(card => card.dataset.game === button.dataset.targetGame);
+    if (target) chooseGame(target);
+  });
+});
