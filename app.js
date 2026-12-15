@@ -94,6 +94,16 @@ const officialPassCatalog = {
   'Delta Force': ['Monthly Card']
 };
 
+function addWeeklyArtwork(item, offerName) {
+  if (!/weekly/i.test(offerName)) return;
+  item.classList.add('has-weekly-art');
+  const art = document.createElement('span');
+  art.className = 'weekly-art';
+  art.setAttribute('aria-label', 'Weekly Pass');
+  art.innerHTML = '<span class="weekly-art-icon">7</span><span class="weekly-art-copy"><b>WEEKLY</b><small>PASS</small></span>';
+  item.appendChild(art);
+}
+
 function choosePack(pack) {
   [...packages.querySelectorAll('.pack')].forEach(item => item.classList.toggle('selected', item === pack));
   currentPack = pack;
@@ -146,7 +156,7 @@ function renderOfficialPasses(card) {
         title.textContent = (offer.hot ? '🔥 ' : '') + offer.name;
         const price = document.createElement('span');
         price.textContent = offer.soldOut ? 'Sold out' : offer.price;
-        item.append(title, price);
+        addWeeklyArtwork(item, offer.name);\n        addWeeklyArtwork(item, typeof offer === 'string' ? offer : offer.name);\n      item.append(title, price);
         if (!offer.soldOut) item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:offer.name,price:offer.price}}; summaryPack.textContent = offer.name; summaryPrice.textContent = offer.price; });
         if (offer.level || offer.detail) {
           const note = document.createElement('small');
