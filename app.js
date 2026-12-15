@@ -25,7 +25,6 @@ const packageCatalog = {
   'Genshin Impact': [['60','Genesis Crystals'],['300','Genesis Crystals'],['980','Genesis Crystals'],['1,980','Genesis Crystals'],['3,280','Genesis Crystals'],['6,480','Genesis Crystals']],
   'Honkai: Star Rail': [['60','Oneiric Shards'],['300','Oneiric Shards'],['980','Oneiric Shards'],['1,980','Oneiric Shards'],['3,280','Oneiric Shards'],['6,480','Oneiric Shards']],
   'Roblox': [['80','Robux'],['400','Robux'],['800','Robux'],['1,700','Robux'],['4,500','Robux'],['10,000','Robux']],
-  'Valorant': [['475','VP'],['1,000','VP'],['2,050','VP'],['3,650','VP'],['5,350','VP'],['11,000','VP']],
   'League of Legends: Wild Rift': [['425','Wild Cores'],['1,000','Wild Cores'],['1,850','Wild Cores'],['3,700','Wild Cores'],['7,200','Wild Cores']],
   'Blood Strike': [['100','Gold'],['300','Gold'],['500','Gold'],['1,000','Gold'],['2,000','Gold'],['5,000','Gold']],
   'Arena Breakout': [['60','Bonds'],['310','Bonds'],['630','Bonds'],['1,580','Bonds'],['3,200','Bonds'],['6,500','Bonds']],
@@ -33,8 +32,6 @@ const packageCatalog = {
   'FC Mobile': [['100','FC Points'],['500','FC Points'],['1,050','FC Points'],['2,200','FC Points'],['5,750','FC Points']],
   'eFootball': [['100','Coins'],['300','Coins'],['600','Coins'],['1,050','Coins'],['2,150','Coins'],['3,300','Coins']],
   'Delta Force': [['60','Game Credits'],['300','Game Credits'],['680','Game Credits'],['1,280','Game Credits'],['3,280','Game Credits']],
-  'Steam Wallet': [['$5','Wallet Code'],['$10','Wallet Code'],['$20','Wallet Code'],['$50','Wallet Code']],
-  'Razer Gold': [['$5','PIN / Credit'],['$10','PIN / Credit'],['$20','PIN / Credit'],['$50','PIN / Credit']]
 };
 
 function choosePack(pack) {
