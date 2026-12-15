@@ -160,7 +160,8 @@ function renderOfficialPasses(card) {
         title.textContent = (offer.hot ? '🔥 ' : '') + offer.name;
         const price = document.createElement('span');
         price.textContent = offer.soldOut ? 'Sold out' : offer.price;
-        addWeeklyArtwork(item, offer.name);\n        addWeeklyArtwork(item, typeof offer === 'string' ? offer : offer.name);\n      item.append(title, price);
+        addWeeklyArtwork(item, offer.name);
+        item.append(title, price);
         if (!offer.soldOut) item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:offer.name,price:offer.price}}; summaryPack.textContent = offer.name; summaryPrice.textContent = offer.price; });
         if (offer.level || offer.detail) {
           const note = document.createElement('small');
@@ -188,6 +189,7 @@ function renderOfficialPasses(card) {
         title.textContent = offer.name;
         price.textContent = offer.price || 'តម្លៃមិនទាន់កំណត់';
       }
+      addWeeklyArtwork(item, typeof offer === 'string' ? offer : offer.name);
       item.append(title, price);
       item.addEventListener('click', () => { passOffers.querySelectorAll('.offer-select').forEach(x => x.classList.toggle('selected', x === item)); currentPack = {dataset:{pack:title.textContent,price:price.textContent}}; summaryPack.textContent = title.textContent; summaryPrice.textContent = price.textContent; });
       passOffers.appendChild(item);
