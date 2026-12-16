@@ -283,3 +283,95 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:18px;fl
 .game-guide ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-left:20px;margin:4px 0;color:#e0e1e5;font-size:11px;line-height:1.8}
 .guide-note{grid-column:1/-1;margin:0;color:#e8c77f}
 @media(max-width:600px){.game-guide{grid-template-columns:1fr;padding:15px}.game-guide ol{grid-template-columns:1fr;gap:4px}.guide-heading h3{font-size:14px}}
+
+
+/* ZUKI storefront redesign — supplier-style game shop layout */
+:root{--bg:#101116;--panel:#191b22;--panel2:#20232c;--gold:#e6ad45;--gold2:#ffd47b;--line:#30333d}
+body{background:#101116;color:#f4f4f5}
+main{max-width:1240px;padding-inline:26px}
+.topbar{height:74px;padding-inline:max(calc((100vw - 1240px)/2),26px);background:#15161b;border-bottom:1px solid #292b32;box-shadow:0 5px 22px #0005}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(145deg,#f7ca70,#bd7e21)}
+.brand-copy{font-size:15px}
+.store-search{max-width:340px;background:#202127;border-color:#363943}
+nav{gap:22px;color:#c4c6cc}
+.login-link{border-color:#42454e;color:#e8e8e8}
+.signup-link{background:#e8b14c;color:#19140b}
+.trust-strip{margin-top:18px;padding:14px 18px;border:1px solid #30323a;border-radius:10px;background:#191b21;box-shadow:none}
+.trust-strip>div:first-child b{font-size:11px;color:#f4c66a}
+.trust-points{gap:20px}
+.hero{min-height:300px;margin-top:18px;padding:35px 4%;border:1px solid #343037;border-radius:14px;background:linear-gradient(105deg,#252017 0%,#191a20 52%,#171b25 100%);grid-template-columns:1.15fr .85fr}
+.hero h1{font-size:clamp(36px,4.7vw,56px);line-height:1.22}
+.hero-copy>p{max-width:530px}
+.hero-visual{height:245px}
+.hero-emblem{width:172px;height:172px;border-radius:30px}
+.hero-emblem span{font-size:104px}
+.orbit-one{width:265px;height:190px}
+.orbit-two{width:190px;height:265px}
+.hero-chip{background:#202127;border-color:#45404a}
+.featured-section{padding:34px 0 26px}
+.section-heading{margin-bottom:18px}
+.section-heading h2,.topup-heading h2{font-size:25px}
+.featured-card{border-radius:10px;background:#1b1d24;border-color:#30333c;box-shadow:none}
+.featured-card:hover{border-color:#c18b37}
+.featured-card img{border-radius:8px}
+.catalog{padding:34px 0 54px}
+.catalog .section-heading{margin-bottom:20px}
+#gameGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+#gameGrid>.game-card{padding:8px;border-radius:10px;background:#1b1d24;border-color:#30333c;box-shadow:none}
+#gameGrid>.game-card:hover,#gameGrid>.game-card.active{border-color:#d6a348;box-shadow:0 6px 20px #0005}
+#gameGrid>.game-card>.cover{aspect-ratio:1.28/1!important;border-radius:7px}
+#gameGrid>.game-card>.game-info{min-height:67px;flex-basis:67px;padding:9px 3px 2px}
+#gameGrid>.game-card>.game-info b{font-size:12px;color:#f2f2f3}
+#gameGrid>.game-card>.game-info small{font-size:10px;color:#9da1aa}
+#gameGrid>.game-card>.game-info strong{color:#f4c66a}
+.game-state{top:7px;right:7px;border-radius:5px;background:#111319e8;border-color:#454750}
+.game-state.catalog-state{color:#e9c579;border-color:#92713b}
+.catalog-count{border-radius:9px;background:#1d1a14;border-color:#75592e}
+.topup-section{padding:40px 0 56px;border-top:1px solid #2b2d34}
+.selected-game{border-radius:10px;background:#1b1c21;border-color:#3c3a35}
+.game-guide{border-radius:10px;background:#1c1d23;border-color:#4a4030}
+.topup-layout{grid-template-columns:minmax(240px,.82fr) minmax(380px,1.35fr) minmax(250px,.83fr);gap:12px}
+.topup-box{border-radius:10px;background:#1a1c23;border-color:#30333d;box-shadow:none;padding:18px}
+.pack{border-radius:8px;background:#13151b;border-color:#343741}
+.pack.selected,.pack:hover{background:#302617;border-color:#d4a047}
+.pass-offer{border-radius:8px;background:#15171d;border-color:#3c3e46}
+.pass-offer:hover,.pass-offer.selected{border-color:#d5a044;background:#292216}
+.payment-options label{border-radius:8px;background:#15171d;border-color:#363943}
+.payment-options label:has(input:checked){background:#2a2318;border-color:#bd8c3c}
+.primary{border-radius:8px;background:#e6ad45;color:#18130b;box-shadow:none}
+.payment-accepted{padding:12px 0 44px}
+.payment-chip{border-radius:9px;background:#1b1c22;border-color:#3e3d39}
+.how{padding:26px 0 52px}
+.how-grid article{border-radius:10px;background:#1a1c22}
+.support{border-radius:10px;background:#1b1c22;border-color:#38332a}
+footer{background:#14151a;border-top-color:#2b2d34;padding-block:24px}
+@media(max-width:1050px){
+ main{max-width:100%;padding-inline:22px}
+ #gameGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .topup-layout{grid-template-columns:1fr 1.2fr}
+ .payment-box{grid-column:1/-1}
+ .topbar{padding-inline:22px}
+ nav{gap:13px}
+}
+@media(max-width:720px){
+ main{padding-inline:14px}
+ .topbar{padding:10px 14px}
+ .hero{min-height:0;grid-template-columns:1fr;padding:27px 20px 20px;gap:0}
+ .hero h1{font-size:37px}
+ .hero-visual{height:175px}
+ .hero-emblem{width:128px;height:128px;border-radius:24px}
+ .hero-emblem span{font-size:78px}
+ .orbit-one{width:215px;height:145px}
+ .orbit-two{width:145px;height:215px}
+ #gameGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #gameGrid>.game-card>.cover{aspect-ratio:1.2/1!important}
+ #gameGrid>.game-card>.game-info{min-height:66px;flex-basis:66px}
+ .topup-layout{grid-template-columns:1fr}
+ .payment-box{grid-column:auto}
+ .topup-box{padding:15px}
+ .trust-points{gap:8px 13px}
+ .trust-strip{padding:13px}
+ .featured-section{padding-top:28px}
+ .catalog{padding-top:28px}
+}
+@media(min-width:721px) and (max-width:1050px){#gameGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
