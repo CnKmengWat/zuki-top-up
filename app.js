@@ -171,19 +171,57 @@ const productArtwork = {
   },
   'Mobile Legends: Bang Bang': {
     'Weekly Pass': 'https://www.daddytopup.com/storage/products/01KBA7W3QJTNT8JMGFCB1CYBX3.png',
-    'Twilight Pass': 'https://www.daddytopup.com/storage/products/01KBABRXYC1C3P1XXS5AKJD8H8.png'
+    'Twilight Pass': 'https://www.daddytopup.com/storage/products/01KBABRXYC1C3P1XXS5AKJD8H8.png',
+    '514 Diamonds': 'https://daddytopup.com/storage/products/01KBAB86PX5P2398WV299Z1AGR.png',
+    '343 Diamonds': 'https://daddytopup.com/storage/products/01KBAB86PX5P2398WV299Z1AGR.png',
+    '275 Diamonds': 'https://daddytopup.com/storage/products/01KBAB86PX5P2398WV299Z1AGR.png'
   },
   'PUBG Mobile': {
     'Prime Plus (1 Month)': 'https://daddytopup.com/storage/products/01KBACHGS05J3BF0NZDZHKP17C.png',
     'Weekly Mythic Emblem Value Pack': 'https://daddytopup.com/storage/products/01KF80D88APR6VF733PAH4D6BG.jpg',
-    'Weekly Deal Pack 2': 'https://daddytopup.com/storage/products/01KF80CHCX7VMQJNT1SNM2EQB9.jpg',
     'Weekly Deal Pack 1': 'https://daddytopup.com/storage/products/01KF80B7PWRV8AVBB5E6NTVPHX.jpg',
     'Upgradable Firearm Materials Pack': 'https://daddytopup.com/storage/products/01KF80E7XS37XZMWKQB5PS0V96.jpg'
   },
   'Honor of Kings': {
     'Weekly Card Plus': 'https://www.daddytopup.com/storage/products/01KBT78XEK26915X9CCTVZ41DG.png',
     'Weekly Card': 'https://www.daddytopup.com/storage/products/01KBT78BM2W675RX0CMRZS26P0.png'
+  },
+  'Genshin Impact': {
+    'Blessing of Welkin Moon': 'https://daddytopup.com/storage/products/01KBP6FAZZSTWQGQ4A5FFJZHV9.png'
+  },
+  'Honkai: Star Rail': {
+    'Express Supply Pass 6': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png',
+    'Express Supply Pass 5': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png',
+    'Express Supply Pass 4': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png',
+    'Express Supply Pass 3': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png',
+    'Express Supply Pass 2': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png',
+    'Express Supply Pass 1': 'https://daddytopup.com/storage/products/01KD0JSY0BEZ0XSMA39C7VT4VB.png'
+  },
+  'Blood Strike': {
+    'Ultra Skin Lucky Chest': 'https://daddytopup.com/storage/products/01KBCCFA5BMP6RFCSCRHNX683X.png'
+  },
+  'FC Mobile': {
+    '9999 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '4999 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '1999 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '999 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '499 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '99 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png',
+    '39 Silver': 'https://daddytopup.com/storage/products/01KD7V0EK25BH7ZME8T1J77PH5.png'
   }
+};
+
+const packageArtwork = {
+  'Mobile Legends: Bang Bang': 'https://daddytopup.com/storage/products/01KBAB86PX5P2398WV299Z1AGR.png',
+  'Free Fire': 'https://daddytopup.com/storage/products/01KB83DJCDZZQMDY461KFJKFJF.png',
+  'PUBG Mobile': 'https://daddytopup.com/storage/products/01KCJX9RTSWMT2YXNR64VJA7KA.png',
+  'Honor of Kings': 'https://daddytopup.com/storage/products/01KBAFAZX3X9RHJGPQKCMPP5FC.png',
+  'Genshin Impact': 'https://daddytopup.com/storage/products/01KBP8BY2HH14WRQXHXN47BRX3.png',
+  'Honkai: Star Rail': 'https://daddytopup.com/storage/products/01KD0MDJY5Y6AJSGCFVHE6JNTV.png',
+  'Blood Strike': 'https://daddytopup.com/storage/products/01KBCG97CN2JP8SY6Q0EV0CRQJ.png',
+  'Call of Duty: Mobile': 'https://daddytopup.com/storage/products/01KD7BYFYG5XK6ZGBF0GWSDZZ8.png',
+  'FC Mobile': 'https://daddytopup.com/storage/products/01KD7VFFHX52JYT55CVYYJ5C9D.png',
+  'Delta Force': 'https://daddytopup.com/storage/products/01KBXYJR8D19CT1A5KYXDE0YV4.png'
 };
 
 function addProductArtwork(item, game, offerName) {
@@ -196,6 +234,17 @@ function addProductArtwork(item, game, offerName) {
   const exactArt = gameArt[offerName] || (game === 'Free Fire' && /weekly lite/i.test(offerName) ? gameArt['Weekly Lite'] : null) || (/weekly/i.test(offerName) ? gameArt.weekly : null);
   if (!exactArt) return; // កុំយករូប Cover ហ្គេមមកបន្លំជារូបផលិតផល
   art.src = exactArt;
+  item.appendChild(art);
+}
+
+function addPackageArtwork(item, game) {
+  const src = packageArtwork[game];
+  if (!src) return;
+  const art = document.createElement('img');
+  art.className = 'package-art-image';
+  art.alt = game + ' currency artwork';
+  art.loading = 'lazy';
+  art.src = src;
   item.appendChild(art);
 }
 
@@ -222,6 +271,7 @@ function renderPackages(card) {
     button.querySelector('b').textContent = amount;
     button.querySelector('small').textContent = unit;
     button.querySelector('strong').textContent = price || 'តម្លៃមិនទាន់កំណត់';
+    addPackageArtwork(button, game);
     button.addEventListener('click', () => choosePack(button));
     packages.appendChild(button);
     if (index === 0) currentPack = button;
