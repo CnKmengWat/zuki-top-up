@@ -137,6 +137,12 @@ const productArtwork = {
   'Free Fire': {
     'Weekly Pass': 'https://daddytopup.com/storage/products/01KB81E6PWMQ1VSRKCEBZ27BHJ.png',
     'Weekly Lite': 'https://daddytopup.com/storage/products/01KNRF7CFVMEJPKX8JBAJEN92F.png',
+    'Weekly Lite x2': 'https://daddytopup.com/storage/bundles/icons/01KKJAAX1Y1YVRSQEES73D7Y8H.png',
+    'Weekly Lite x3': 'https://daddytopup.com/storage/bundles/icons/01KKJAMYHBJ2VZ9K1KEDS0BEVZ.png',
+    'Weekly Lite x5': 'https://daddytopup.com/storage/bundles/icons/01KKJBRWZWA60SD15CCC60926Y.png',
+    'Weekly x2': 'https://daddytopup.com/storage/bundles/icons/01KKJC8RBKYVSQTT7WXQ2P23G6.png',
+    'Weekly x3': 'https://daddytopup.com/storage/bundles/icons/01KKJCBNYFXKQCPJ6QHHVD0DB5.png',
+    'Weekly x5': 'https://daddytopup.com/storage/bundles/icons/01KKJCCXPVDZ0SX98WVBQ7FT3J.png',
     'Monthly Pass': 'https://daddytopup.com/storage/products/01KB81FPA144CE6NP0JCWPFRR5.png',
     'Level Up Lv 6': 'https://daddytopup.com/storage/products/01KBT61QCV2MKGDR178JBBMC9H.png'
   },
@@ -147,11 +153,13 @@ const productArtwork = {
   'PUBG Mobile': {
     'Prime Plus (1 Month)': 'https://daddytopup.com/storage/products/01KBACHGS05J3BF0NZDZHKP17C.png',
     'Weekly Mythic Emblem Value Pack': 'https://daddytopup.com/storage/products/01KF80D88APR6VF733PAH4D6BG.jpg',
+    'Weekly Deal Pack 2': 'https://daddytopup.com/storage/products/01KF80CHCX7VMQJNT1SNM2EQB9.jpg',
     'Weekly Deal Pack 1': 'https://daddytopup.com/storage/products/01KF80B7PWRV8AVBB5E6NTVPHX.jpg',
     'Upgradable Firearm Materials Pack': 'https://daddytopup.com/storage/products/01KF80E7XS37XZMWKQB5PS0V96.jpg'
   },
   'Honor of Kings': {
-    weekly: 'https://www.daddytopup.com/storage/products/01KBT78XEK26915X9CCTVZ41DG.png'
+    'Weekly Card Plus': 'https://www.daddytopup.com/storage/products/01KBT78XEK26915X9CCTVZ41DG.png',
+    'Weekly Card': 'https://www.daddytopup.com/storage/products/01KBT78BM2W675RX0CMRZS26P0.png'
   }
 };
 
