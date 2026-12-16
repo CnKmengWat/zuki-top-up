@@ -98,7 +98,7 @@ const packageCatalog = {
 // Best-selling និង Pass តម្លៃដែលបានឃើញលើ Daddy Topup។
 const officialPassCatalog = {
   'Mobile Legends: Bang Bang': [
-    {name:'Twilight Pass',price:'$8.49'},{name:'514 Diamonds',price:'$7.89'},{name:'343 Diamonds',price:'$5.29'},
+    {name:'Twilight Pass',price:'$8.49'},{name:'514 Diamonds',price:'$7.59'},{name:'343 Diamonds',price:'$5.19'},
     {name:'Monthly Elite Pack',price:'$4.49'},{name:'275 Diamonds',price:'$4.19'},{name:'Weekly Pass',price:'$1.65'},
     {name:'Weekly Elite Pack',price:'$0.99'}
   ],
@@ -110,32 +110,50 @@ const officialPassCatalog = {
       {name:'Monthly Pass x10',price:'$76.80'},{name:'Monthly + Weekly + WeeklyLite',price:'$9.62',detail:'3 items'}
     ]},
     {section:'Best Selling',items:[
-      {name:'Monthly Pass',price:'$7.68',hot:true},{name:'Weekly Pass',price:'$1.59',hot:true},
-      {name:'Level Up Lv 30',price:'$1.10',hot:true},{name:'Level Up Lv 10',price:'$0.79',hot:true},
-      {name:'Level Up Lv 15',price:'$0.79',hot:true},{name:'Level Up Lv 20',price:'$0.79',hot:true},
-      {name:'Level Up Lv 25',price:'$0.79',hot:true},{name:'Level Up Lv 6',price:'$0.39',hot:true},
-      {name:'Weekly Lite',price:'$0.35',hot:true}
+      {name:'Monthly Pass',price:'$7.68',hot:true},
+      {name:'Monthly Discount $7.49',price:'$7.49',hot:true,soldOut:true},
+      {name:'Monthly Discount $7.39',price:'$7.39',hot:true,soldOut:true},
+      {name:'Monthly Discount $7.29',price:'$7.29',hot:true,soldOut:true,level:'Level 1'},
+      {name:'Monthly Pass (Level 4+)',price:'$2.00',hot:true,level:'Level 4'},
+      {name:'Weekly Pass',price:'$1.59',hot:true},
+      {name:'Weekly Discount $1.49',price:'$1.49',hot:true,soldOut:true},
+      {name:'Level Up Lv 30',price:'$1.10',hot:true},
+      {name:'Level Up Lv 25',price:'$0.79',hot:true},
+      {name:'Level Up Lv 20',price:'$0.79',hot:true},
+      {name:'Level Up Lv 15',price:'$0.79',hot:true},
+      {name:'Level Up Lv 10',price:'$0.79',hot:true},
+      {name:'Level Up Lv 6',price:'$0.39',hot:true},
+      {name:'Weekly Lite',price:'$0.35',hot:true},
+      {name:'Weekly Pass (Level 3+)',price:'$0.10',hot:true,level:'Level 3'}
     ]}
   ],
   'PUBG Mobile': [
     {name:'Prime Plus (1 Month)',price:'$9.99'},{name:'Mythic Emblem Pack',price:'$4.99'},
-    {name:'Weekly Mythic Emblem Value Pack',price:'$3.99'},{name:'Weekly Deal Pack 2',price:'$2.99'},
-    {name:'Upgradable Firearm Materials Pack',price:'$2.99'},{name:'First Purchase Pack',price:'$0.99'},
-    {name:'Weekly Deal Pack 1',price:'$0.99'},{name:'Prime (1 Month)',price:'$0.99'}
+    {name:'Weekly Mythic Emblem Value Pack',price:'$3.99'},{name:'Upgradable Firearm Materials Pack',price:'$2.99'},
+    {name:'Weekly Deal Pack 2',price:'$2.99'},{name:'Prime (1 Month)',price:'$0.99'},
+    {name:'Weekly Deal Pack 1',price:'$0.99'},{name:'First Purchase Pack',price:'$0.99'}
   ],
   'Honor of Kings': [
     {name:'Weekly Card Plus',price:'$3.29'},{name:'Premium Purchase Rebate Pack',price:'$1.49'},
     {name:'Weekly Card',price:'$1.10'},{name:'Double Token Lucky Bag',price:'$0.49'},
     {name:'Honor Point Value Pack',price:'$0.49'},{name:'Standard Purchase Rebate Pack',price:'$0.49'}
   ],
-  'Genshin Impact': [{name:'Welkin Moon'}],
-  'Honkai: Star Rail': ['Express Supply Pass'],
-  'Roblox': ['Roblox Premium'],
-  'Blood Strike': ['Strike Pass'],
-  'Call of Duty: Mobile': ['Battle Pass'],
-  'FC Mobile': ['Star Pass'],
-  'eFootball': ['Match Pass — Value','Match Pass — Premium'],
-  'Delta Force': ['Monthly Card']
+  'Genshin Impact': [{name:'Blessing of Welkin Moon',price:'$5.49'}],
+  'Honkai: Star Rail': [
+    {name:'Express Supply Pass 6',price:'$22.99'},{name:'Express Supply Pass 5',price:'$19.99'},
+    {name:'Express Supply Pass 4',price:'$15.49'},{name:'Express Supply Pass 3',price:'$11.49'},
+    {name:'Express Supply Pass 2',price:'$7.49'},{name:'Express Supply Pass 1',price:'$3.69'}
+  ],
+  'Roblox': [],
+  'Blood Strike': [{name:'Ultra Skin Lucky Chest',price:'$0.49'}],
+  'Call of Duty: Mobile': [],
+  'FC Mobile': [
+    {name:'9999 Silver',price:'$104.99'},{name:'4999 Silver',price:'$52.49'},
+    {name:'1999 Silver',price:'$21.49'},{name:'999 Silver',price:'$10.59'},
+    {name:'499 Silver',price:'$5.29'},{name:'99 Silver',price:'$1.09'},{name:'39 Silver',price:'$0.49'}
+  ],
+  'eFootball': [],
+  'Delta Force': []
 };
 
 const productArtwork = {
