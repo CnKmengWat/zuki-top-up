@@ -225,14 +225,14 @@ const packageArtwork = {
 };
 
 function addProductArtwork(item, game, offerName) {
+  const gameArt = productArtwork[game] || {};
+  const exactArt = gameArt[offerName] || (game === 'Free Fire' && /weekly lite/i.test(offerName) ? gameArt['Weekly Lite'] : null);
+  if (!exactArt) return; // កុំយករូប Cover ហ្គេមមកបន្លំជារូបផលិតផល
   item.classList.add('has-product-art');
   const art = document.createElement('img');
   art.className = 'product-art-image';
   art.alt = offerName + ' artwork';
   art.loading = 'lazy';
-  const gameArt = productArtwork[game] || {};
-  const exactArt = gameArt[offerName] || (game === 'Free Fire' && /weekly lite/i.test(offerName) ? gameArt['Weekly Lite'] : null) || (/weekly/i.test(offerName) ? gameArt.weekly : null);
-  if (!exactArt) return; // កុំយករូប Cover ហ្គេមមកបន្លំជារូបផលិតផល
   art.src = exactArt;
   item.appendChild(art);
 }
